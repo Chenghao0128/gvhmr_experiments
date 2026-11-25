@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370">
+  <rect width="1200" height="370" fill="#f8fafc"/>
+  <text x="45" y="48" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#163a5f">Girlhug V08 - measured improvements</text>
+  <text x="45" y="78" font-family="Arial, sans-serif" font-size="15" fill="#60758a">Lower is better. Each panel uses its own scale.</text>
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(45,110)">
+      <rect width="255" height="210" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="18" y="30" font-size="17" font-weight="700" fill="#234d70">Root jump</text>
+      <rect x="25" y="58" width="190" height="30" fill="#d97757"/>
+      <rect x="25" y="108" width="11" height="30" fill="#3a78a1"/>
+      <text x="25" y="82" font-size="14" fill="#fff">43.44 deg</text>
+      <text x="44" y="130" font-size="14" fill="#234d70">2.50 deg</text>
+      <text x="25" y="174" font-size="14" fill="#7c2d12">baseline</text>
+      <text x="140" y="174" font-size="14" fill="#174f7a">V08</text>
+    </g>
+    <g transform="translate(330,110)">
+      <rect width="255" height="210" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="18" y="30" font-size="17" font-weight="700" fill="#234d70">Foot penetration median</text>
+      <rect x="25" y="58" width="190" height="30" fill="#d97757"/>
+      <rect x="25" y="108" width="67" height="30" fill="#3a78a1"/>
+      <text x="25" y="82" font-size="14" fill="#fff">5.1 cm</text>
+      <text x="100" y="130" font-size="14" fill="#234d70">1.8 cm</text>
+      <text x="25" y="174" font-size="14" fill="#7c2d12">baseline</text>
+      <text x="140" y="174" font-size="14" fill="#174f7a">V08</text>
+    </g>
+    <g transform="translate(615,110)">
+      <rect width="255" height="210" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="18" y="30" font-size="17" font-weight="700" fill="#234d70">Ankle reprojection median</text>
+      <rect x="25" y="58" width="190" height="30" fill="#d97757"/>
+      <rect x="25" y="108" width="68" height="30" fill="#3a78a1"/>
+      <text x="25" y="82" font-size="14" fill="#fff">5.31 px</text>
+      <text x="101" y="130" font-size="14" fill="#234d70">1.91 px</text>
+      <text x="25" y="174" font-size="14" fill="#7c2d12">baseline</text>
+      <text x="140" y="174" font-size="14" fill="#174f7a">V08</text>
+    </g>
+    <g transform="translate(900,110)">
+      <rect width="255" height="210" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="18" y="30" font-size="17" font-weight="700" fill="#234d70">Contact distance</text>
+      <rect x="25" y="58" width="190" height="30" fill="#d97757"/>
+      <rect x="25" y="108" width="157" height="30" fill="#3a78a1"/>
+      <text x="25" y="82" font-size="14" fill="#fff">10.9 cm</text>
+      <text x="190" y="130" font-size="14" fill="#234d70">9.0 cm</text>
+      <text x="25" y="174" font-size="14" fill="#7c2d12">before root correction</text>
+      <text x="150" y="196" font-size="13" fill="#92400e">downstream repair needed</text>
+    </g>
+  </g>
+</svg>
+

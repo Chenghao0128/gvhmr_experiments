@@ -1,0 +1,19 @@
+# Example only. Tune per dataset and validate visually.
+tracking:
+  accepted_sources: [detected, interpolated]
+
+vitpose:
+  joint_score_review: 0.5
+
+reprojection:
+  joint_error_review_px: 20.0
+  min_valid_body_joints: 4
+
+temporal:
+  robust_mad_multiplier: 6.0
+
+candidate_gates:
+  max_axis_angle_component_delta_rad: 0.6
+  max_root_translation_delta_m: 0.20
+  max_boundary_pose_delta_rad: 0.05
+
