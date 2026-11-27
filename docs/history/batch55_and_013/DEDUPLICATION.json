@@ -1,0 +1,72 @@
+[
+  {
+    "path": "scripts\\apply_baseline13_root_candidates_v01.py",
+    "action": "added_or_updated",
+    "sha256": "13641e796767adf9a89d065c282d52e893ee00746bc6c9a5ba663d2decced973"
+  },
+  {
+    "path": "scripts\\audit_013_interaction_v01.py",
+    "action": "already_identical",
+    "sha256": "9e4afc56f34b4f91c2b919eda2e4c0577b172a86ddaf850b9c820131bd30eae5"
+  },
+  {
+    "path": "scripts\\audit_baseline13_improvement_v01.py",
+    "action": "added_or_updated",
+    "sha256": "d83bed760c65c3804da69d25b811ec1e0023c183e8d6618fe5f5bc2e40fec682"
+  },
+  {
+    "path": "scripts\\batch_two_person.py",
+    "action": "already_identical",
+    "sha256": "34ac9931443883832ca68c1b76810a412a67fa4f21575396f1241444e53e1875"
+  },
+  {
+    "path": "scripts\\batch_two_person_shared.py",
+    "action": "already_identical",
+    "sha256": "74d6c1f55bc4e9dd736973deb9654b3d4ee02b1ef1f6b9556655db2b557d3f94"
+  },
+  {
+    "path": "scripts\\evaluate_baseline13_modules_v01.py",
+    "action": "added_or_updated",
+    "sha256": "40be13c2df520a6403e3d87832273b6eb6650778eac8b427c758c9d6bb6a7d11"
+  },
+  {
+    "path": "scripts\\export_013_shared_ground_partb.py",
+    "action": "already_identical",
+    "sha256": "441551b4af056645eb3b2a63852c17489b928b4b342058644683a0a769c88796"
+  },
+  {
+    "path": "scripts\\export_013_v05_delivery.py",
+    "action": "added_or_updated",
+    "sha256": "3444bf61f55a807c3d74edb196ac8a89e060400ecadd89ddb4fd292682112d2e"
+  },
+  {
+    "path": "scripts\\export_hhi_quality.py",
+    "action": "already_identical",
+    "sha256": "641073389f8b1030b050529262236e28b25396bdbfb6e4ce870adda2e24ff1a5"
+  },
+  {
+    "path": "scripts\\optimize_013_foot_contact_v04.py",
+    "action": "already_identical",
+    "sha256": "acc6ed2cdbd54399336eb8ad94cbae39b93c99c8b83aebca86faab083b14ea1c"
+  },
+  {
+    "path": "scripts\\optimize_013_mesh_ground_v3.py",
+    "action": "already_identical",
+    "sha256": "7f6aa771d7ef71c35ca89a6924cab19517799918ecfa7384751264a6db8011d2"
+  },
+  {
+    "path": "scripts\\optimize_013_root_stability_v05.py",
+    "action": "added_or_updated",
+    "sha256": "dfa7789da0442db1a8f28eaf592103519f7667d34b21029e1f6f19d8244e54a6"
+  },
+  {
+    "path": "scripts\\optimize_013_shared_ground_v1.py",
+    "action": "already_identical",
+    "sha256": "c7ce3b648645bc536452d890719e181c468949c159870c365446eebcb1901c58"
+  },
+  {
+    "path": "scripts\\optimize_013_shared_ground_v2.py",
+    "action": "already_identical",
+    "sha256": "cc60c1cfdf0c17de2b1f1076e8340f32ca5658c951f2cac78c39bcd0af8f10c6"
+  }
+]

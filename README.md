@@ -236,3 +236,10 @@ python scripts/export_hhi_quality.py \
 
 本仓库仅保存实验层代码和文档。使用 GVHMR、SMPL、SMPL-X、ViTPose、YOLO 及其他第三方模型时，请分别遵守其原始许可证和模型资产条款。原视频和人物图像仅用于研究诊断，不作为本仓库数据集发布。
 
+
+
+## 2026-11-28 · 55条对照、013优化与批量推广
+
+[本阶段详细记录](docs/history/batch55_and_013/README.md)包含55条20／40秒配对实验、013 v1—v05迭代、Part B试交付与13条Root候选审计。该阶段已形成分镜、地面、接地与稳定化模块经验，自动多问题修复仍待完成。girlhug的本轮批候选未超过已有v08，作为负结果记录。
+
+![013 contact and root stability](docs/history/batch55_and_013/figures/03_contact_and_stability.png)

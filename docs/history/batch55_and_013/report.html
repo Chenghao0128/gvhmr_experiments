@@ -1,0 +1,1436 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>55条与013优化 · 对话交接报告</title><style>body{margin:0;background:#f2f6fa;color:#1c3144;font:16px/1.85 "Microsoft YaHei",sans-serif}aside{position:fixed;width:240px;top:0;bottom:0;overflow:auto;padding:24px 20px;background:#123653}aside a{display:block;color:#d5e6f3;font-size:13px;text-decoration:none;margin:12px 0}main{max-width:1060px;margin:0 auto 0 300px;padding:40px;background:white}h1{font-size:30px;line-height:1.5}h2{margin-top:64px;border-top:3px solid #1764ae;padding-top:22px;scroll-margin-top:20px}h3{margin-top:32px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.7;margin:24px 0;display:block;overflow-x:auto}th{background:#e9f2f9}th,td{border:1px solid #d9e3eb;padding:10px;min-width:90px;vertical-align:top}img{max-width:100%;height:auto;border:1px solid #dce5ed;border-radius:8px}code{background:#edf3f7;padding:2px 4px;overflow-wrap:anywhere}a{color:#1764ae}button{position:fixed;right:20px;bottom:20px;padding:10px 20px;border:0;background:#1764ae;color:white;border-radius:8px}@media(max-width:1000px){aside{display:none}main{margin:0;padding:20px}}@media print{aside,button{display:none}main{margin:0;padding:0;max-width:none}body{background:white}h2{break-before:page}img{max-height:85vh;object-fit:contain}table{display:table;font-size:10px}}</style><aside><b style="color:white">Part A · 实验交接</b><a href="#section-0">1. 工作主线与任务定位</a><a href="#section-1">2. 单视频与13条基线：本对话的前置背景</a><a href="#section-2">3. 55条20／40秒实验：从时长猜测到相机估计瓶颈</a><a href="#section-3">4. 为什么选013，以及质量导出与剪辑分段</a><a href="#section-4">5. 013 v1—v3：共同地面的试错与坐标规则</a><a href="#section-5">6. 013 v04：局部接地、接触带、人物级回退</a><a href="#section-6">7. 013 v05：地板稳定但人物晃动，转向Root诊断</a><a href="#section-7">8. 013交互审计：测量出来的改善与遗留问题</a><a href="#section-8">9. 与Part B对接及最终试交付</a><a href="#section-9">10. 从013与girlhug提炼的模块化经验</a><a href="#section-10">11. 再回到13条：实际执行范围、批量数据与负结果</a><a href="#section-11">12. 阶段成果、未完成项与组会作者可引用的结论</a><a href="#section-12">13. 质量指标字典与阅读约定</a><a href="#section-13">14. 总报告的素材组织与文件追溯</a><a href="#section-14">15. 给下一对话的写作交接</a><a href="#section-15">附录A 历史文件快速链接</a><a href="#section-16">附录B 55条完整配对表</a></aside><main><h1>本对话工作交接报告：从双人批处理到013模块化修复</h1>
+<p><strong>交接用途</strong>　供另一对话编写组会总报告。整理日期为2026年11月28日。正文以本对话用户粘贴的服务器输出为主要实验依据，并核对本地脚本、案例文档和前期阶段报告。报告不涉及环境安装细节。</p>
+<p><strong>阅读顺序</strong>　先读第1—3节理解问题演进，接着读第4—8节掌握013迭代与指标，再读第9—12节理解Part B交付、批量推广及未完成部分。附录提供脚本、历史文件入口、服务器路径和需要补取的演示素材。</p>
+<p><strong>证据边界</strong>　服务器日志来自本对话的历史粘贴，编写时未重新连接服务器。包内图表依据这些已给出的数值重绘。现存脚本是当前快照，部分脚本曾被原地更新，同名脚本不能代表每次历史运行的精确代码。没有取得的013最终视频不会用其他样本画面代替。</p>
+<h2 id="section-0">1. 工作主线与任务定位</h2>
+<p>Part A包含人体动作重建方法调研与优化，以及视频动作重建Pipeline。目标既包括向Part B提供可读取、可筛选的数据，也包括在Part A侧生成可用的双人动作模型。动作可用需要同时考虑身份、时序、空间关系、地面和交互，程序success只是第一层运行状态。</p>
+<p>整个工作经过“单个实例暴露问题—批量归纳—典型案例修复—经验模块化—批量验证”的过程。最初的动机是先看到动作模型，之后逐步发现，两个人分别重建再合成一个视频，不能自动保证两个人物身份连续、共同世界坐标合理、接触关系得到保留。</p>
+<table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>实际工作</th>
+  <th>触发下一步的发现</th>
+  <th>本阶段产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单人到双人起点</td>
+  <td>官方tennis示例、自有bb7067视频、两条轨迹分别推理与同画面渲染</td>
+  <td>官方入口只选择一条轨迹，双人合成又出现抖动、混人和空间错位</td>
+  <td>双人批处理基线、原始跟踪与模型缓存</td>
+</tr>
+<tr>
+  <td>首批13条</td>
+  <td>牵手、握手、拥抱等多类型视频批量运行与质检</td>
+  <td>7条运行完成仍有质量问题，6条VO失败静态重试后仍需检查动作</td>
+  <td>13条问题表、抽帧证据、失败日志</td>
+</tr>
+<tr>
+  <td>新55条20／40秒</td>
+  <td>比较缩短片长是否减少失败，逐条定位失败阶段</td>
+  <td>成功24与22条，主要瓶颈集中在SimpleVO</td>
+  <td>配对结果、失败进度、相机模式与质量分层认识</td>
+</tr>
+<tr>
+  <td>girlhug与013单点</td>
+  <td>girlhug v08提供身份、接触和地面经验，本对话重点推进013</td>
+  <td>单一指标变好可能造成其他部位或整段退化</td>
+  <td>分镜、共地面、局部接地、稳定化与回退经验</td>
+</tr>
+<tr>
+  <td>与Part B对接</td>
+  <td>明确身份、帧号、共同地面、质量字段、手腕观测与参数接口</td>
+  <td>下游需要动作参数与变换，预览文件不足以保证可重建</td>
+  <td>013 v05试交付包与字段说明</td>
+</tr>
+<tr>
+  <td>再推广到13条</td>
+  <td>自动诊断、路由、Root候选搜索、联合筛选、渲染与复审</td>
+  <td>数值变平滑，主要错位和接触却未解决；girlhug不如v08</td>
+  <td>8条Root候选、5条阻断、完整审计及推广失败经验</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/01_timeline.svg" alt="工作演进与成果边界" /></p>
+<h2 id="section-1">2. 单视频与13条基线：本对话的前置背景</h2>
+<p>前期阶段的详细来源是包内<code>historical_docs/early_stage_report.md</code>和<code>historical_docs/early_13_cases.csv</code>，对应已有交接包《GVHMR_本对话阶段报告_单人到13条双人.zip》。这部分用于连接总时间线，具体工作归属应与该报告保持一致。</p>
+<p>最初tennis单人渲染完成后，自有bb7067双人视频仍只产生单轨迹。随后显式选择两条候选轨迹，分别提取ViTPose、HMR2特征并运行GVHMR，形成INCAM／GLOBAL联合预览。原13条首轮7条运行完成，6条在SimpleVO中断，采用static配置重试后6条均完成。</p>
+<p>质检显示不同错误来自不同层。bb7067和girlwalkchat存在身份或长期观测缺口，embrace约10秒附近存在关键点／姿态异常，handholdWalk存在GLOBAL分离，oldmanhandshake存在错误抬手，couplehug和girlhug存在接触、遮挡与相对深度问题。4K俯拍、半身握手、成人儿童、台阶等数据条件又限制了地面与接触评价。</p>
+<p>早期GLOBAL使用各自单人global轨迹首帧到incam的刚性显示对齐。<code>global_display_alignment.json</code>记录显示变换，但这种首帧摆放不能保证全程共享空间。INCAM是相机坐标中的人体与原图贴合，GLOBAL面向世界运动描述，两者评价内容不同。</p>
+<p><img src="../../../assets/figures/bb7067_identity_switch.jpg" alt="首批13条中的身份问题证据，原历史抽帧" /></p>
+<p><img src="../../../assets/figures/handholdwalk_global_drift.jpg" alt="牵手同行的空间漂移证据，原历史抽帧" /></p>
+<h2 id="section-2">3. 55条20／40秒实验：从时长猜测到相机估计瓶颈</h2>
+<h3>3.1 实验起因与设置</h3>
+<p>用户观察到55条批处理到第6条时只有2条成功，且此前009的15秒版本曾成功，因此提出失败是否由20—60秒的40秒片段过长引起。我们保留40秒批次继续运行，同时从已裁片段制作20—40秒版本，结果目录与40秒版本并列。</p>
+<table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>20秒名义版本</th>
+  <th>40秒名义版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>输入</td>
+  <td><code>inputs/batch_hhi/clips20-40</code></td>
+  <td><code>inputs/batch_hhi/clips20_60</code></td>
+</tr>
+<tr>
+  <td>输出</td>
+  <td><code>outputs/batch_hhi_new55_pilot/clips20-40</code></td>
+  <td><code>outputs/batch_hhi_new55_pilot/clips20_60</code></td>
+</tr>
+<tr>
+  <td>参数</td>
+  <td>moving，max-side 1280</td>
+  <td>moving，max-side 1280</td>
+</tr>
+<tr>
+  <td>数量</td>
+  <td>55</td>
+  <td>55</td>
+</tr>
+<tr>
+  <td>运行成功</td>
+  <td>24／55，43.64%</td>
+  <td>22／55，40.00%</td>
+</tr>
+<tr>
+  <td>运行失败</td>
+  <td>31／55</td>
+  <td>33／55</td>
+</tr>
+<tr>
+  <td>已明确的失败类型</td>
+  <td>31条A阶段SimpleVO空位姿</td>
+  <td>32条A阶段SimpleVO空位姿，009底层原因未明</td>
+</tr>
+</tbody>
+</table>
+<p>20秒／40秒是裁剪任务的名义名称，不代表每条都达到该长度。010两版本的VO总步数均49、048均68，说明有效片长或采样数量不同，不能把所有样本视为严格同长度。</p>
+<p>GPU观察曾显示约7.6 GB显存、68%—74%利用率的两个进程并行。该观察只证明当时可运行双任务，不能视为全阶段峰值资源保障。后来GPU空闲、pilot009以Exit 2退出，经查看A.log证实该20秒任务在VO求解失败。Exit 2不能直接解释为显存不足或参数解析错误。</p>
+<h3>3.2 配对结论</h3>
+<table>
+<thead>
+<tr>
+  <th>配对结果</th>
+  <th style="text-align:right">条数</th>
+  <th>编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两版都成功</td>
+  <td style="text-align:right">20</td>
+  <td>002、003、006、008、011、012、013、015、017、023、024、026、034、036、037、038、043、044、049、053</td>
+</tr>
+<tr>
+  <td>仅20秒成功</td>
+  <td style="text-align:right">4</td>
+  <td>005、007、014、031</td>
+</tr>
+<tr>
+  <td>仅40秒成功</td>
+  <td style="text-align:right">2</td>
+  <td>039、047</td>
+</tr>
+<tr>
+  <td>两版都失败</td>
+  <td style="text-align:right">29</td>
+  <td>见<code>tables/batch55_paired.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>两版运行状态一致49／55，即89.09%。20秒成功率比40秒高3.64个百分点，净增加2条。不能由此宣称时长完全无影响，也不能把缩短视频当主要解决办法。4条仅短版成功说明后半段可能引入困难帧，2条仅长版成功则提示VO采样、编码、匹配与随机求解等因素需要控制。当前没有重复运行和严格统计显著性验证。</p>
+<p><img src="figures/02_batch55_results.png" alt="55条配对结果与运行失败类型" /></p>
+<h3>3.3 失败的直接原因与尚未确认的场景原因</h3>
+<p>日志链路是ViTPose完成→HMR2 Feature完成→SimpleVO.compute→solver.solve→访问<code>answer.cam2_from_cam1.matrix()</code>，但<code>cam2_from_cam1</code>为None，于是抛出<code>AttributeError: 'NoneType' object has no attribute 'matrix'</code>。这说明相机相对位姿求解无有效结果，调用处又没有保护该状态，最终中断整个A阶段。所有这些失败首先止于A，不能由此断言B更容易或更难。</p>
+<p>20秒009在43／75附近失败，明确提示只有4个匹配；025在两版开头失败，提示0个匹配；40秒031提示只有2个匹配。其他视频即使没有匹配数警告，也可能发生求解退化，缺少警告不等于匹配足够或几何有效。</p>
+<table>
+<thead>
+<tr>
+  <th>观察</th>
+  <th>支持的解释</th>
+  <th>尚需核验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>001、025、029、032、041、055两版从开头即失败</td>
+  <td>失败并非只能由长序列累计造成</td>
+  <td>原图的背景、静态程度、匹配与几何退化</td>
+</tr>
+<tr>
+  <td>005、007、014、031长版失败、短版成功</td>
+  <td>新增时段可能有困难帧或采样差异</td>
+  <td>对应时刻是否切镜、遮挡、模糊或变焦</td>
+</tr>
+<tr>
+  <td>009只有4匹配、025为0匹配</td>
+  <td>局部视觉匹配直接不足</td>
+  <td>是否由纹理、遮挡、运动模糊造成</td>
+</tr>
+<tr>
+  <td>001用户观察相机固定</td>
+  <td>moving求解未必适合实际相机状态</td>
+  <td>固定机位判定、静态与移动配置同片对照</td>
+</tr>
+<tr>
+  <td>原失败6条static重试可完成</td>
+  <td>跳过VO可绕开这类运行中断</td>
+  <td>对移动相机视频的世界运动质量是否退化</td>
+</tr>
+</tbody>
+</table>
+<p>固定相机可能缺乏平移视差，动态人物又可能干扰背景运动估计，因此VO在固定机位下也可能失败。但本实验未逐条证明“静态相机”就是所有失败原因。20秒版本仍失败，已排除“统一缩短到20秒就能解决”的想法。当前日志也没有给出这63条明确VO失败的CUDA OOM证据。</p>
+<h3>3.4 未完成与运行管理经验</h3>
+<p>曾计划对20秒失败31条进行static重试，输出设为<code>clips20-40_static_retry</code>。首次启动直接在preflight报<code>ModuleNotFoundError: No module named 'cv2'</code>，没有处理记录。static同样需要cv2进行预处理和视频读写，报错更应检查实际Python环境，不能归因于static算法独有依赖。本对话没有给出这31条完整重试汇总，不能将其写为已修复。</p>
+<p>运行期间还检查了系统盘和文件占用，发现数据在<code>/root/projects/GVHMR</code>下，涉及输入压缩包、模型权重与多版输出副本。用户提出利用数据盘、减少重复原视频、清理无用BeyondRetarget_plus。报告只记录管理诉求，未附可核验删除记录，不宣称清理已完成。</p>
+<h2 id="section-3">4. 为什么选013，以及质量导出与剪辑分段</h2>
+<p>013在两种片长下均运行完成，适合作为“程序成功之后如何提高质量”的案例。Part B反馈两人独立global原点、约10 cm脚底高度差，以及首帧显示对齐不足以说明共享世界。由此开始围绕013检查身份、2D观测、剪辑、共同地面与接地。</p>
+<p>原20秒job为<code>clips20-40/jobs/013_0a71210e</code>。质量导出得到601帧，人工指定第310帧为剪辑点。该切点来自案例检查，并非已经验证的通用自动切镜算法。原A黑衣、B白衣，原A第310帧根旋转步长16.17°，需避免跨剪辑点将其当作连续动作异常强行平滑。</p>
+<table>
+<thead>
+<tr>
+  <th>原601帧质量</th>
+  <th style="text-align:right">A</th>
+  <th style="text-align:right">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>跟踪来源</td>
+  <td style="text-align:right">detected 601帧</td>
+  <td style="text-align:right">detected 601帧</td>
+</tr>
+<tr>
+  <td>双臂置信度中位数</td>
+  <td style="text-align:right">0.85</td>
+  <td style="text-align:right">0.89</td>
+</tr>
+<tr>
+  <td>躯干置信度中位数</td>
+  <td style="text-align:right">0.84</td>
+  <td style="text-align:right">0.85</td>
+</tr>
+<tr>
+  <td>逐帧重投影中位数／P95</td>
+  <td style="text-align:right">13.60／18.58 px</td>
+  <td style="text-align:right">14.85／18.45 px</td>
+</tr>
+<tr>
+  <td>第310帧重投影</td>
+  <td style="text-align:right">23.55 px</td>
+  <td style="text-align:right">12.34 px</td>
+</tr>
+</tbody>
+</table>
+<p>双人框IoU中位数／P95／最大值为0.270／0.395／0.451。IoU提示遮挡，不等于接触强度或穿模比例。detected也不能保证关键点归属正确。</p>
+<p>分段static结果均完成：part1为[0,310)，310帧，job <code>013_part1_8cba9d7f</code>；part2为[310,601)，291帧，job <code>013_part2_e7b5a62e</code>。关键点匹配发现第一段A/B与原版交换，第二段保持。第一段新A对原B、新B对原A的关键点中位距离约0.52／0.51 px，同名却约176 px。由此确认分段后必须重新做身份映射。</p>
+<table>
+<thead>
+<tr>
+  <th>片段</th>
+  <th>源标签对应真实身份</th>
+  <th>同帧重投影误差中位数前→后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>新A=白衣=原B，新B=黑衣=原A</td>
+  <td>白衣15.82→13.28 px，黑衣15.84→15.92 px</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>新A=黑衣=原A，新B=白衣=原B</td>
+  <td>黑衣12.34→11.88 px，白衣13.24→11.51 px</td>
+</tr>
+</tbody>
+</table>
+<p>上表为按同帧、正确身份配对比较，不能与601帧全段汇总直接相减。分段处理和static配置同时改变，不能把改善全部归因于其中单一因素。</p>
+<h2 id="section-4">5. 013 v1—v3：共同地面的试错与坐标规则</h2>
+<h3>5.1 v1：关节拟合地面后整体抬白衣，投影退化</h3>
+<p>v1使用黑衣接触候选拟合地面，再按白衣候选高度进行整体修正。片段0黑衣555候选、415内点，白衣550候选，测得高度中位数−10.67 cm，建议沿up修正+10.67 cm。片段1黑衣535候选、426内点，白衣532候选，修正−2.13 cm。</p>
+<p>片段0白衣重投影中位数13.28→30.40 px，P95为16.86→33.12 px。片段1中位数11.51→13.31 px，P95为17.09→18.54 px。整体门槛FAIL。结论是整体抬人可以改变脚底高度，却损害图像证据；高度问题不能只靠单个人物整体平移处理。</p>
+<h3>5.2 v2：受投影约束的保守平移仍留下明显高度残差</h3>
+<p>v2加入有界平移搜索和投影约束。片段0目标支撑样本219，高度绝对误差中位数／P95从14.60／19.87降至12.69／17.97 cm，投影13.28／16.86→12.87／16.27 px。片段1样本237，高度3.75／5.53→2.26／4.04 cm，投影11.51／17.09→11.58／15.54 px。</p>
+<p>同一输出路径最初显示两段accepted True，更新门槛重跑后变为片段0False、片段1True。数值相同而接受状态不同，反映门槛实现发生变化。总报告应采用后一次状态，并保留版本覆盖风险。片段0残差仍大，不宜因投影变好就视为接地修复成功。</p>
+<h3>5.3 v3：从脚部关节改到脚底网格，重新审视“离地10cm”</h3>
+<p>v3改用脚底网格代理点。白衣“关节高度减网格高度”的中位数分别为3.60和4.11 cm，明确说明脚部关节不在脚底。更重要的是，地面拟合本身也发生了变化，不能把此前10 cm差异简单解释为全部由关节偏置造成。</p>
+<table>
+<thead>
+<tr>
+  <th>指标</th>
+  <th style="text-align:right">片段0</th>
+  <th style="text-align:right">片段1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>黑衣／白衣支撑样本</td>
+  <td style="text-align:right">280／280</td>
+  <td style="text-align:right">274／275</td>
+</tr>
+<tr>
+  <td>地面y=ax+bz+c</td>
+  <td style="text-align:right">[0.009883,0.092849,0.217580]</td>
+  <td style="text-align:right">[0.001024,−0.051101,0.774604]</td>
+</tr>
+<tr>
+  <td>倾角</td>
+  <td style="text-align:right">5.33°</td>
+  <td style="text-align:right">2.93°</td>
+</tr>
+<tr>
+  <td>设计条件数</td>
+  <td style="text-align:right">292.24</td>
+  <td style="text-align:right">462.10</td>
+</tr>
+<tr>
+  <td>黑衣拟合内点</td>
+  <td style="text-align:right">277</td>
+  <td style="text-align:right">264</td>
+</tr>
+<tr>
+  <td>白衣绝对高度中位数／P95</td>
+  <td style="text-align:right">1.40／3.87 cm</td>
+  <td style="text-align:right">1.95／4.02 cm</td>
+</tr>
+<tr>
+  <td>平移试验后中位数／P95</td>
+  <td style="text-align:right">1.30／4.48 cm</td>
+  <td style="text-align:right">1.73／3.85 cm</td>
+</tr>
+<tr>
+  <td>平移候选接受</td>
+  <td style="text-align:right">False</td>
+  <td style="text-align:right">False</td>
+</tr>
+</tbody>
+</table>
+<p>两段平移候选均被拒绝，保留原动作。v3提供的是候选共同地面与测量基准，并非两次平移修复成功。地面由黑衣预测脚底拟合，黑衣残差存在拟合偏向，需要跨人／留出验证，不能当独立地面真值。</p>
+<h3>5.4 新的GLOBAL构造约定</h3>
+<p>片段内两人使用共同相机坐标，由同一个平面法线定义up，选择同一个原点，应用相同刚体变换：<code>X_world = R @ X_camera + t</code>，世界+Y向上，候选地面Y=0。位置单位是模型米。两个人共同变换保持同一时刻的三维相对几何，但不会自动消除原始深度误差。</p>
+<p>每段有自己的<code>T_world_from_camera</code>。第310帧前后是独立世界，跨镜头外参未知，不能直接拼接为连续轨迹。导出的SMPL世界参数还必须考虑shape相关的根旋转中心偏置，不能仅把transl当骨盆坐标。后续交付通过网格／参数全帧一致性检查验证变换，误差约4.2e−7至5.6e−7 m，这证明实现一致性，不能证明物理世界准确。</p>
+<h3>5.5 v03详细接地审计如何指导修正窗口</h3>
+<p>详细统计保存于<code>013_v03_ground_clearance_detailed.json</code>。支撑样本按选中的脚计，不能把280个样本理解为两只脚各280帧。样本分布偏向单脚，片段0黑衣左／右21／259，白衣257／23；片段1黑衣15／259，白衣260／15，因此两脚覆盖与最差帧都需要单独检查。</p>
+<table>
+<thead>
+<tr>
+  <th>片段人物</th>
+  <th>绝对高度均值／中位数／P95／最大值 cm</th>
+  <th style="text-align:right">RMSE cm</th>
+  <th style="text-align:right">&gt;3 cm比例</th>
+  <th style="text-align:right">&gt;5 cm比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0黑衣</td>
+  <td>1.07／0.91／2.57／4.40</td>
+  <td style="text-align:right">1.35</td>
+  <td style="text-align:right">1.79%</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>0白衣</td>
+  <td>1.69／1.40／3.87／9.54</td>
+  <td style="text-align:right">2.16</td>
+  <td style="text-align:right">13.57%</td>
+  <td style="text-align:right">2.14%</td>
+</tr>
+<tr>
+  <td>1黑衣</td>
+  <td>1.89／1.96／3.61／4.27</td>
+  <td style="text-align:right">2.17</td>
+  <td style="text-align:right">17.15%</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>1白衣</td>
+  <td>1.92／1.95／4.02／4.78</td>
+  <td style="text-align:right">2.28</td>
+  <td style="text-align:right">20.36%</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>片段0黑衣原帧177—181出现连续离地，最差179帧+4.40 cm。白衣最差14帧右脚+9.54 cm，17、299、287等帧也超过5 cm，且多为右脚短暂候选，需要检查支撑脚识别。片段1黑衣342—346等帧穿地，343帧−4.27 cm；白衣349—356附近持续离地，350帧+4.78 cm。片段1白衣&gt;3 cm最长连续离地14帧，约0.47秒。由此形成“异常幅度＋持续时间＋支撑可信度”共同决定修复窗口的思路，而不是只挑单帧最大值。</p>
+<h2 id="section-5">6. 013 v04：局部接地、接触带、人物级回退</h2>
+<h3>6.1 初版v04及局部成功的陷阱</h3>
+<p>v04将修正范围限制为异常窗口中的下肢姿态，保留Root平移、根朝向和体型。初版运行遇到<code>torch.flatnonzero</code>兼容错误，改成<code>torch.nonzero(mask, as_tuple=False).flatten()</code>后完成。</p>
+<p>candidate_v02局部窗口都显示accepted，但全段审计揭示片段0白衣绝对高度P95从3.87恶化到5.49 cm，超过5 cm比例从2.14%升至7.14%，尽管被优化窗口的脚底误差接近零。局部目标可以变好，同时整个人物变差。这是添加人物级回归门槛的直接依据。</p>
+<p>部分窗口轴角分量修改达到0.35 rad，约20.1°，需要额外检查。窗口边界改动小也不能证明窗口内部姿态合理。旧复制job中的独立global参数已过时，必须从最终相机系动作重建共享展示或重新导出。</p>
+<h3>6.2 candidate_v06的规则与结果</h3>
+<p>后续代码采用±1 cm接触带，避免追求每个脚底代理点严格贴零，并加入脚踝重投影、支撑脚滑动及人物全段门槛。局部接受与最终应用分开记录。</p>
+<table>
+<thead>
+<tr>
+  <th>人物片段</th>
+  <th style="text-align:right">候选窗口</th>
+  <th style="text-align:right">局部通过</th>
+  <th style="text-align:right">最终应用</th>
+  <th style="text-align:right">支撑绝对高度&gt;3 cm 前→后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>片段0黑衣</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1.79%→0.71%</td>
+</tr>
+<tr>
+  <td>片段0白衣</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">13.57%→13.57%</td>
+</tr>
+<tr>
+  <td>片段1黑衣</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">17.15%→7.30%</td>
+</tr>
+<tr>
+  <td>片段1白衣</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">20.36%→2.91%</td>
+</tr>
+</tbody>
+</table>
+<p>13个候选窗口中10个最终应用。片段0白衣两窗口局部通过，但人物级不通过而整体回退。片段1黑衣局部[71,86]拒绝，其余4窗应用。窗口端点口径由对应脚本定义，复现时以脚本及JSON为准。</p>
+<p>片段1黑衣[25,43]脚踝重投影中位数18.79→5.66 px、支撑脚步长P95约3.22→2.16 cm。片段0黑衣窗口投影中位数15.97→16.13 px，说明优化允许小幅受控投影变化，需要同时看接地收益。</p>
+<p>全体1109个支撑样本的&gt;3 cm数量由146降至68，即13.17%→6.13%。这对应最终candidate_v06，不应引用早期candidate_v02的5.05%作为最终结果。</p>
+<p><img src="figures/03_contact_and_stability.png" alt="v04最终候选与v03的接地对比" /></p>
+<h2 id="section-6">7. 013 v05：地板稳定但人物晃动，转向Root诊断</h2>
+<p>用户视觉反馈第一段GLOBAL剧烈晃动，第二段较好，并确认地板稳定、两个人晃动。这使我们把诊断重心从地板展示转向人体根平移。第一段黑衣／白衣加速度P95为61.65／64.04 m/s²，最大值166.79／106.66 m/s²。双人中心P95为53.86，相对位置P95为53.37 m/s²。同方向移动比例41.9%，说明存在共同和相对两种变化，不能只做共同平移。</p>
+<p>分轴检查发现X/Z方向抖动强于Y，且黑白两人在185—186帧同时出现突变。v05只处理片段0的世界XZ根平移，保留高度，并搜索双人共同／相对轨迹的不同平滑强度，用投影、位移和双人距离约束筛选候选。</p>
+<table>
+<thead>
+<tr>
+  <th>片段0指标</th>
+  <th>黑衣前→后</th>
+  <th>白衣前→后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>逐帧位移P95</td>
+  <td>5.34→3.08 cm</td>
+  <td>6.17→3.59 cm</td>
+</tr>
+<tr>
+  <td>加速度P95</td>
+  <td>61.65→15.91 m/s²</td>
+  <td>64.04→17.26 m/s²</td>
+</tr>
+<tr>
+  <td>加速度P95下降</td>
+  <td>74.20%</td>
+  <td>73.05%</td>
+</tr>
+<tr>
+  <td>最大加速度</td>
+  <td>166.79→39.54 m/s²</td>
+  <td>106.66→38.93 m/s²</td>
+</tr>
+<tr>
+  <td>逐帧重投影中位数</td>
+  <td>15.95→15.98 px</td>
+  <td>13.28→13.51 px</td>
+</tr>
+<tr>
+  <td>逐帧重投影P95</td>
+  <td>19.08→18.91 px</td>
+  <td>16.86→16.85 px</td>
+</tr>
+<tr>
+  <td>最大Root修正</td>
+  <td>4.87 cm</td>
+  <td>3.54 cm</td>
+</tr>
+<tr>
+  <td>世界Y改动</td>
+  <td>0</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>支撑脚步长中位数／P95</td>
+  <td>1.44／3.18→0.99／2.37 cm</td>
+  <td>1.43／3.17→0.91／2.43 cm</td>
+</tr>
+</tbody>
+</table>
+<p>8组试验5组符合门槛，选定共同强度1.0、相对强度0.25。用户反馈“抖动明显缓解了”。这提供数值与视觉一致的案例证据，仍需注意平滑不是运动准确率真值。</p>
+<p>最终接地保持v04结果。片段0白衣&gt;3 cm为13.57%、&gt;5 cm为2.14%，没有修好；片段1保留原v04动作。支持脚水平步长仍存在厘米级残差，不应宣称脚滑消失。</p>
+<h2 id="section-7">8. 013交互审计：测量出来的改善与遗留问题</h2>
+<p>使用<code>audit_013_interaction_v01.py</code>，比较v03、v04和v05的骨盆、相对朝向、手腕与手臂距离、碰撞代理、身份与轨迹告警。v04未改Root与上肢，骨盆／相对朝向／手腕距离基本不变符合修正范围，不能说这些交互问题因此已解决。</p>
+<table>
+<thead>
+<tr>
+  <th>指标</th>
+  <th style="text-align:right">片段0</th>
+  <th style="text-align:right">片段1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>v05骨盆距离中位数</td>
+  <td style="text-align:right">1.068 m</td>
+  <td style="text-align:right">0.738 m</td>
+</tr>
+<tr>
+  <td>v04骨盆距离变化速度中位数／P95</td>
+  <td style="text-align:right">0.214／1.216 m/s</td>
+  <td style="text-align:right">0.282／1.739 m/s</td>
+</tr>
+<tr>
+  <td>v04相对Yaw中位数／P95</td>
+  <td style="text-align:right">149.46°／176.11°</td>
+  <td style="text-align:right">176.95°／179.49°</td>
+</tr>
+<tr>
+  <td>每帧最近手腕→对方手臂P05／中位数／P95</td>
+  <td style="text-align:right">15.22／37.66／69.50 cm</td>
+  <td style="text-align:right">3.36／10.12／20.93 cm</td>
+</tr>
+<tr>
+  <td>最近距离&lt;10 cm帧比例</td>
+  <td style="text-align:right">1.29%</td>
+  <td style="text-align:right">49.14%</td>
+</tr>
+<tr>
+  <td>最近距离&lt;20 cm帧比例</td>
+  <td style="text-align:right">7.42%</td>
+  <td style="text-align:right">92.10%</td>
+</tr>
+<tr>
+  <td>v05碰撞代理中位数／P95／最大值</td>
+  <td style="text-align:right">0／0／2.61%</td>
+  <td style="text-align:right">0.145／8.85／13.35%</td>
+</tr>
+<tr>
+  <td>审计疑似身份／轨迹异常数</td>
+  <td style="text-align:right">0／0</td>
+  <td style="text-align:right">0／0</td>
+</tr>
+</tbody>
+</table>
+<p>手臂距离是骨段代理，躯干距离也是代理几何，碰撞比例不是物理穿透体积或精确表面接触。零告警只代表当前启发式未触发。片段0较大的手臂距离需要原视频确认应接触的时段与部位，不能把全段每帧都强行设为接触。片段1原帧419附近碰撞代理峰值13.35%仍需重点复核。</p>
+<p><img src="figures/04_final_quality.svg" alt="013逐项质量与遗留问题" /></p>
+<h2 id="section-8">9. 与Part B对接及最终试交付</h2>
+<p>下游提出四项核心质量字段：逐帧框来源、ViTPose逐关节置信度、双人框IoU、逐关节重投影误差，并要求说明共享世界与地面。随后增加原始二维手腕坐标。这个反馈推动我们从“给预览”转向“交动作参数、观测、变换和质量信息”。</p>
+<p>导出脚本曾因服务器文件未上传而报找不到<code>export_013_v05_delivery.py</code>，上传后完成构建，服务器输出25个文件、601帧、A黑衣／B白衣、cut310。目录为<code>outputs/deliveries/013_v05_partb_delivery_v01</code>。正式元数据标记为带已知限制的试交付，并没有无条件通过所有质量指标。</p>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>内容和下游用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>motion.npz</code></td>
+  <td>最终相机系和分段世界系SMPL参数、骨盆、相对Root等</td>
+</tr>
+<tr>
+  <td><code>shared_ground_transform.json</code></td>
+  <td>两段变换、地面方程、单位、轴向和参数变换校验</td>
+</tr>
+<tr>
+  <td><code>scene_segments.json</code></td>
+  <td>[0,310)、[310,601)，分段图像尺寸和源身份映射</td>
+</tr>
+<tr>
+  <td><code>tracking_source.npz</code></td>
+  <td>detected／插值／保持／pre-split等来源，未知来源保留</td>
+</tr>
+<tr>
+  <td><code>vitpose_confidence.npz</code></td>
+  <td>COCO17逐关节原始score</td>
+</tr>
+<tr>
+  <td><code>box_iou.npz</code></td>
+  <td>双人框重叠度</td>
+</tr>
+<tr>
+  <td><code>reprojection_error.npz</code></td>
+  <td>最终动作逐关节像素误差及有效性</td>
+</tr>
+<tr>
+  <td><code>vitpose_wrists.npz</code></td>
+  <td>A/B原始左右腕xy与score，xy为[601,2,2]</td>
+</tr>
+<tr>
+  <td><code>ground_contact_quality.npz</code></td>
+  <td>双脚网格代理高度、支撑候选、连续支撑水平步长</td>
+</tr>
+<tr>
+  <td><code>interaction_quality.npz</code></td>
+  <td>相对朝向、手臂距离、碰撞与轨迹代理指标</td>
+</tr>
+<tr>
+  <td><code>quality.npz</code>、<code>quality_files.json</code></td>
+  <td>质量汇总和字段说明</td>
+</tr>
+<tr>
+  <td>元数据、说明、诊断、预览和清单</td>
+  <td>版本、限制、复核入口与追溯</td>
+</tr>
+</tbody>
+</table>
+<p>原始手腕xy对应标准化后输入图像的像素坐标，不是0—1归一化，也不是直接等同源文件原始像素坐标。601帧的帧号是30fps处理片段帧号，本版缺源文件时间戳映射。预览沿用源标签颜色，第一段橙色是白衣、蓝色是黑衣，第二段相反，交付参数A/B却始终黑／白，因此展示必须说明身份映射。</p>
+<p>Part B交接包<code>HHI_PartB_project_handoff-20261126T025420Z-1-001</code>中的013接入状态是此前相机系及实验性common-camera预检，girlhug v08是接入预检、尚未Kimodo闭环。不能把我们后来补充的013 v05交付倒填为Part B已验证的下游结果。对接促使Part A完善接口，但Part A仍须对动作模型自身质量负责。</p>
+<h2 id="section-9">10. 从013与girlhug提炼的模块化经验</h2>
+<p>girlhug在其他对话中的v08提供了输入观测屏蔽重推理、局部手臂接触优化、地面与Root保守修正经验。本报告附现存案例文档用于总报告衔接，但本对话主要新增的是013实验及其批量推广。固定帧窗口和参数不能直接照搬到其他视频。</p>
+<table>
+<thead>
+<tr>
+  <th>模块</th>
+  <th>错误识别依据</th>
+  <th>已有经验</th>
+  <th>验证与退回条件</th>
+  <th>当前通用化程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>分镜与时间</td>
+  <td>画面突变、人工切点、时间映射</td>
+  <td>013第310帧分镜</td>
+  <td>每段独立计算导数、平滑和坐标</td>
+  <td>案例已做，自动切镜仍为候选提示</td>
+</tr>
+<tr>
+  <td>身份与观测</td>
+  <td>肩肘腕重复、框来源、观测缺口</td>
+  <td>分段后2D匹配识别A/B交换，girlhug屏蔽错误观测</td>
+  <td>未知身份待审，不凭高score通过</td>
+  <td>诊断较多，批量自动修复不足</td>
+</tr>
+<tr>
+  <td>共同地面</td>
+  <td>可见脚部、支撑数量、拟合条件与跨人残差</td>
+  <td>v1关节失败、v3网格测量</td>
+  <td>观测不足／跨人不一致时拒绝</td>
+  <td>static可研究，moving未形成共享世界通解</td>
+</tr>
+<tr>
+  <td>局部接地</td>
+  <td>持续离地／穿地、可信支撑</td>
+  <td>v04接触带、下肢窗口优化</td>
+  <td>局部、边界、人物全段均检查</td>
+  <td>013有效，尚未完整批量应用</td>
+</tr>
+<tr>
+  <td>Root稳定</td>
+  <td>位移、加速度、共同／相对轨迹</td>
+  <td>v05世界XZ双强度搜索</td>
+  <td>投影、脚滑、双人距离约束</td>
+  <td>已推广为相机系候选，范围受限</td>
+</tr>
+<tr>
+  <td>局部接触</td>
+  <td>2D交互提示、3D距离、可达性</td>
+  <td>girlhug有界手臂优化</td>
+  <td>姿态改动、原片一致、碰撞与过渡</td>
+  <td>案例参数较多，通用接触识别不足</td>
+</tr>
+<tr>
+  <td>统一导出</td>
+  <td>身份、坐标、字段、版本</td>
+  <td>013世界参数pivot校验和质量分文件</td>
+  <td>数值重建一致、源版本明确</td>
+  <td>案例交付已做，需统一批配置</td>
+</tr>
+</tbody>
+</table>
+<p>输入接口应包含job、人物身份、异常窗口、相机／分镜信息、质量数据和模块配置。输出包含候选参数、实际修改范围、前后指标、通过／回退／待审及原因。验证分异常窗口、窗口边界与其他帧、人物全段和双人关系三个范围。</p>
+<p><img src="figures/05_modular_pipeline.svg" alt="模块化修复的目标流程与已实现边界" /></p>
+<h2 id="section-10">11. 再回到13条：实际执行范围、批量数据与负结果</h2>
+<h3>11.1 已执行的批量链路</h3>
+<p><code>evaluate_baseline13_modules_v01.py</code>完成13条诊断，生成根平滑候选和关节／网格两类地面筛查。<code>apply_baseline13_root_candidates_v01.py</code>对A/B候选联合筛选，应用通过者的相机系平移。5条因身份／观测异常阻断，8条导出候选。随后渲染并由用户视觉对照，再执行<code>audit_baseline13_improvement_v01.py</code>量化前后差异。</p>
+<table>
+<thead>
+<tr>
+  <th>视频</th>
+  <th>A／B强度</th>
+  <th>Root加速度P95 A前→后</th>
+  <th>B前→后</th>
+  <th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>handhold</td>
+  <td>64／1</td>
+  <td>11.24→1.11</td>
+  <td>29.99→8.76</td>
+  <td>候选</td>
+</tr>
+<tr>
+  <td>handholdWalk</td>
+  <td>64／64</td>
+  <td>10.83→1.71</td>
+  <td>13.45→1.94</td>
+  <td>候选，moving待验证</td>
+</tr>
+<tr>
+  <td>handshake1920</td>
+  <td>16／64</td>
+  <td>9.53→1.73</td>
+  <td>8.31→0.57</td>
+  <td>候选，moving待验证</td>
+</tr>
+<tr>
+  <td>handshake426</td>
+  <td>16／64</td>
+  <td>15.21→1.43</td>
+  <td>7.33→0.64</td>
+  <td>候选，moving待验证</td>
+</tr>
+<tr>
+  <td>oldmanhandshake</td>
+  <td>64／64</td>
+  <td>4.93→0.54</td>
+  <td>6.80→0.65</td>
+  <td>候选，moving待验证</td>
+</tr>
+<tr>
+  <td>shakinghands</td>
+  <td>4／4</td>
+  <td>23.97→8.04</td>
+  <td>35.08→11.78</td>
+  <td>候选</td>
+</tr>
+<tr>
+  <td>couplehug</td>
+  <td>64／64</td>
+  <td>10.79→0.94</td>
+  <td>11.20→0.90</td>
+  <td>候选，脚步长恶化</td>
+</tr>
+<tr>
+  <td>girlhug</td>
+  <td>0／1</td>
+  <td>11.27→11.27</td>
+  <td>28.28→9.34</td>
+  <td>视觉不如v08，不采用</td>
+</tr>
+<tr>
+  <td>bb7067、girlwalkchat、handshake640、overlook、embrace</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>身份／观测先处理</td>
+</tr>
+</tbody>
+</table>
+<p>单位m/s²。8／13是候选输出率61.54%，不是有效动作修复率。A/B联合筛选改变了独立最优强度，例如handhold B从64降为1，shakinghands从64／16变为4／4。约束通过只能说明所用指标的变化受限，缺乏支撑观测的项目仍未验证。</p>
+<h3>11.2 地面筛查暴露的方法边界</h3>
+<p>网格地面只有bb7067两拟合方向通过几何初筛，但该视频身份／观测本身有问题，不能因此接受共同地面。oldman、overlook、shakinghands、girlhug跨人不通过，其余8条严格筛查中支撑不足。oldman单人留出误差较低，跨人P95却约19／32 cm，表明单人自洽不足以保证共地面。overlook自身留出约43／34 cm也大，说明不止跨人偏置。shakinghands可能受台阶多支撑面影响，需要原视频验证。</p>
+<h3>11.3 为什么预览几乎没变，girlhug甚至更差</h3>
+<p>这轮只改Root平移，没有应用下肢、手臂、身份或共享空间修复。全身重投影P95变化均不足0.25 px，几厘米Root平滑在INCAM中可能难以看出，而主要交互错误仍然存在。couplehug脚步长P95 A为4.42→4.70 cm，B为4.14→4.26 cm，说明稳定性指标存在权衡。</p>
+<p>用户视觉判断girlhug不如已有v08。批处理起点是早期baseline／static_retry，未继承v08修复结果，这是版本选择和流程衔接的缺陷。该候选应保留为负结果，不能覆盖历史最佳。013 v05效果好，也不能证明相机系平滑可等效推广到所有moving视频。</p>
+<p>另有统计口径差异：初筛的重投影P95是先取逐帧有效身体关节误差中位数再统计，批审计则把有效帧×关节误差汇总。只能各自前后比较，不能交叉用绝对数值计算提升。脚步长显示None表示连续同脚支撑样本为空，并非零脚滑。</p>
+<p>批审计新增了相机坐标肩线yaw步长，但此前013没有完整标准肩线报告。平移不会改变肩线向量、根朝向或Body Pose，这些未改量应接近零变化，不能作为“又修好了一项”的证据。</p>
+<h2 id="section-11">12. 阶段成果、未完成项与组会作者可引用的结论</h2>
+<table>
+<thead>
+<tr>
+  <th>Part A要求</th>
+  <th>已得到的工作基础</th>
+  <th>仍需完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>方法调研与复现</td>
+  <td>GVHMR基线、真实数据测试与局部优化</td>
+  <td>WHAM／TRAM／SAM 3D Body统一同输入实测</td>
+</tr>
+<tr>
+  <td>统一世界与相对关系</td>
+  <td>013逐镜头候选共同地面、明确变换和参数一致性</td>
+  <td>独立几何验证、moving共享相机、相对深度与跨镜头变换</td>
+</tr>
+<tr>
+  <td>身份与遮挡</td>
+  <td>来源标签、2D重复与轨迹缺口诊断、案例重推理经验</td>
+  <td>通用身份修复与观测不可恢复判定</td>
+</tr>
+<tr>
+  <td>抖动与接地</td>
+  <td>v04局部接地回退、v05稳定化有效案例</td>
+  <td>多数据固定协议验证、完整批修复</td>
+</tr>
+<tr>
+  <td>接触与碰撞</td>
+  <td>手腕骨段距离、原2D手腕、碰撞代理、girlhug局部探索</td>
+  <td>自动接触语义、准确网格碰撞、上肢／Root联合求解</td>
+</tr>
+<tr>
+  <td>Pipeline</td>
+  <td>批重建、质量导出、路由与候选筛查、审计和案例交付</td>
+  <td>从识别到多问题修复的可靠闭环、统一配置与最佳版本继承</td>
+</tr>
+<tr>
+  <td>动作与dialogue</td>
+  <td>Root／Body Pose及处理帧索引</td>
+  <td>音频状态、转写及源时间同步，当前未完成</td>
+</tr>
+</tbody>
+</table>
+<p>可引用的结论是：55条对照表明SimpleVO空位姿是该批次的主要运行失败类型；013通过分镜、身份统一、网格地面、局部接地和受约束Root稳定化形成了模块设计依据；与Part B对接形成了可追溯的动作、质量与变换接口；13条推广验证目前只覆盖Root候选，尚未完成自动多问题修复。</p>
+<p>不应写“55条全部修复”“20秒已解决失败”“static对移动相机没有损失”“两个分镜处在同一个连续世界”“地面或碰撞已获得物理真值”“8条已达到交付标准”“Part B已对最新013完成闭环”。这些都超出已给证据。</p>
+<h2 id="section-12">13. 质量指标字典与阅读约定</h2>
+<table>
+<thead>
+<tr>
+  <th>类别</th>
+  <th>计算量</th>
+  <th>用途与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>观测</td>
+  <td>框来源、缺口长度、ViTPose逐关节score</td>
+  <td>score不是遮挡概率，更不是身份归属正确率</td>
+</tr>
+<tr>
+  <td>重投影</td>
+  <td>3D关节投影到标准化输入后与2D点像素差</td>
+  <td>标注单位、图像尺寸、关节与帧聚合口径，2D自身可能错误</td>
+</tr>
+<tr>
+  <td>脚底</td>
+  <td>有符号高度、绝对中位数／P95／最大值／RMSE、&gt;2／3／5cm</td>
+  <td>相对候选模型地面计算；分别报告左右脚与样本覆盖</td>
+</tr>
+<tr>
+  <td>持续异常</td>
+  <td>连续离地／穿地长度和异常帧区间</td>
+  <td>切镜边界断开，未观测不当作零误差</td>
+</tr>
+<tr>
+  <td>支撑滑动</td>
+  <td>连续同脚支撑水平步长</td>
+  <td>无可信世界时只能算相机系三维代理，不与水平脚滑混称</td>
+</tr>
+<tr>
+  <td>地面</td>
+  <td>倾角、条件数、内点、时间留出、跨人残差</td>
+  <td>地面基于模型脚点，需考虑时间泄漏、单脚偏向与多平面</td>
+</tr>
+<tr>
+  <td>Root</td>
+  <td>位移、速度、加速度、分轴值、根旋转步长</td>
+  <td>加速度依赖fps平方，处理帧率必须准确；低加速度不等于准确</td>
+</tr>
+<tr>
+  <td>双人</td>
+  <td>中心／相对轨迹、骨盆距离及速度、相对Yaw／旋转测地角</td>
+  <td>共同变换保持距离，但原始深度误差仍可存在</td>
+</tr>
+<tr>
+  <td>交互</td>
+  <td>逐腕到对方骨段／躯干代理距离、近距离帧比例</td>
+  <td>接触时段与部位需确认，不能强迫全段接触</td>
+</tr>
+<tr>
+  <td>碰撞</td>
+  <td>网格穿入代理比例、峰值与时段</td>
+  <td>近似筛查，不等同穿透体积或物理仿真验证</td>
+</tr>
+<tr>
+  <td>修正幅度</td>
+  <td>实际修改帧／关节、最大平移／轴角分量、边界变化</td>
+  <td>分量界限不等同关节解剖合理性</td>
+</tr>
+<tr>
+  <td>身份时间坐标</td>
+  <td>人物映射、cut、源帧映射、逐段T、FK一致性</td>
+  <td>固定身份、明确各分镜世界，检测数值一致性不替代世界准确性</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-13">14. 总报告的素材组织与文件追溯</h2>
+<p>本包附<code>source_index.csv</code>，逐条列出当前文件快照、原始位置、用途、Library引用和校验值。<code>code_snapshot/</code>保存本次读到的重要代码，<code>historical_docs/</code>保存前阶段报告和相关文档，帮助下一对话按源继续查询。原有脚本Library入口集中在<code>historical_file_links.md</code>。</p>
+<h3>14.1 关键服务器结果路径</h3>
+<p>所有相对路径的服务器项目根为<code>/root/projects/GVHMR</code>，这些是历史记录位置，当前存在性待服务器核对。</p>
+<table>
+<thead>
+<tr>
+  <th>主题</th>
+  <th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>55条长版与短版</td>
+  <td><code>outputs/batch_hhi_new55_pilot/clips20_60/summary.json</code>、<code>clips20-40/summary.json</code></td>
+</tr>
+<tr>
+  <td>长版总日志</td>
+  <td><code>outputs/batch_hhi_new55_pilot/clips20_60_run.log</code></td>
+</tr>
+<tr>
+  <td>20秒009失败</td>
+  <td><code>outputs/batch_hhi_new55_pilot/clips20-40/jobs/009_e040e574/logs/A.log</code></td>
+</tr>
+<tr>
+  <td>原013质量</td>
+  <td><code>outputs/experiments/013_quality_v2/quality.npz</code></td>
+</tr>
+<tr>
+  <td>分镜重建</td>
+  <td><code>outputs/experiments/013_static_cutaware/jobs/013_part1_8cba9d7f</code>及<code>013_part2_e7b5a62e</code></td>
+</tr>
+<tr>
+  <td>分镜质量</td>
+  <td><code>outputs/experiments/013_static_quality/&lt;part_job&gt;/quality.npz</code></td>
+</tr>
+<tr>
+  <td>v1</td>
+  <td><code>outputs/experiments/013_shared_ground_candidate_v1/shared_ground_diagnostics.json</code></td>
+</tr>
+<tr>
+  <td>v2</td>
+  <td><code>outputs/experiments/013_shared_ground_candidate_v2/</code></td>
+</tr>
+<tr>
+  <td>v3</td>
+  <td><code>outputs/experiments/013_mesh_ground_candidate_v3/shared_mesh_ground_v3.npz</code>及<code>shared_mesh_ground_v3_diagnostics.json</code></td>
+</tr>
+<tr>
+  <td>v03详细接地</td>
+  <td><code>outputs/experiments/013_partb_shared_ground/013_v03_ground_clearance_detailed.json</code></td>
+</tr>
+<tr>
+  <td>v04最终</td>
+  <td><code>outputs/experiments/013_v04_foot_contact_candidate_v06/</code>，含part1_v04、part2_v04和interaction_audit_v01</td>
+</tr>
+<tr>
+  <td>v05最终</td>
+  <td><code>outputs/experiments/013_v05_root_stability_candidate_v01/</code>，含part1_v05、part2_v05和interaction_audit_v01</td>
+</tr>
+<tr>
+  <td>013试交付</td>
+  <td><code>outputs/deliveries/013_v05_partb_delivery_v01/</code></td>
+</tr>
+<tr>
+  <td>13条诊断</td>
+  <td><code>outputs/experiments/baseline13_module_evaluation_v01/cohort_report.json</code></td>
+</tr>
+<tr>
+  <td>13条平滑候选</td>
+  <td><code>outputs/experiments/baseline13_root_repair_candidate_v01/batch_repair_report.json</code></td>
+</tr>
+<tr>
+  <td>13条改善审计</td>
+  <td><code>outputs/experiments/baseline13_improvement_audit_v01/cohort_audit.json</code>及<code>metric_comparison.csv</code></td>
+</tr>
+</tbody>
+</table>
+<h3>14.2 下一对话制作演示时优先取哪些素材</h3>
+<table>
+<thead>
+<tr>
+  <th>演示目的</th>
+  <th>素材</th>
+  <th>展示重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>从运行到质检</td>
+  <td>13条原始INCAM／GLOBAL、身份和漂移抽帧</td>
+  <td>运行完成仍可能不可用</td>
+</tr>
+<tr>
+  <td>55条失败分析</td>
+  <td>两个summary、001／009／014／025的A.log</td>
+  <td>明确中断层，说明时长结论边界</td>
+</tr>
+<tr>
+  <td>分镜与身份</td>
+  <td>原013、f309／310、两分镜2D对应</td>
+  <td>帧索引与人物映射</td>
+</tr>
+<tr>
+  <td>v1拒绝</td>
+  <td>地面修正前后投影和诊断</td>
+  <td>抬人导致投影退化</td>
+</tr>
+<tr>
+  <td>v04人物级回退</td>
+  <td>片段0白衣窗口及全段曲线</td>
+  <td>局部好、全段差</td>
+</tr>
+<tr>
+  <td>v05有效改善</td>
+  <td>同帧同视角v04与v05第一段视频</td>
+  <td>地板稳定、人体抖动减轻</td>
+</tr>
+<tr>
+  <td>模块推广负结果</td>
+  <td>girlhug早期、v08、本次批候选</td>
+  <td>起点与版本选择，数值和视觉分开</td>
+</tr>
+<tr>
+  <td>数据交付</td>
+  <td>013交付README、NPZ字段和T变换示意</td>
+  <td>Part A动作模型与下游接口</td>
+</tr>
+</tbody>
+</table>
+<p>本包没有重复复制大型视频和人体模型。缺少013视频时，总报告先使用本报告数值图，待取回正确版本后再补同帧对照，不能把重绘图说成原始截图。具体服务器下载命令见<code>server_materials.ps1</code>。</p>
+<h2 id="section-14">15. 给下一对话的写作交接</h2>
+<p>请围绕“我们做了什么、为何改变方法、哪些证据支持、哪些没有解决”组织组会。弱化安装细节，保留失败实验和回退逻辑。把013的经验作为自动修复模块的设计基础，同时诚实呈现13条推广只有Root平滑、尚未实现完整自检自修复。Part A的目标是生成可用动作模型，标准接口与Part B交付是该目标的一部分。</p>
+<p>开始写总报告前，按版本核验girlhug v08案例、013最新交付和Part B预检的时间关系。本报告可直接引用的数字以表格CSV和对应源说明为准。新结论需要读取相应原文件，而不是把截图中的方案表当已完成实验。</p>
+<h2 id="section-15">附录A 历史文件快速链接</h2>
+<ul>
+<li><p>export_hhi_quality.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>optimize_013_shared_ground_v1.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>optimize_013_shared_ground_v2.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>optimize_013_mesh_ground_v3.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>optimize_013_foot_contact_v04.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>audit_013_interaction_v01.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>export_013_shared_ground_partb.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>optimize_013_root_stability_v05.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>export_013_v05_delivery.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>evaluate_baseline13_modules_v01.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>apply_baseline13_root_candidates_v01.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>audit_baseline13_improvement_v01.py（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>前阶段单人到13条报告包（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>13条问题分类表（原对话附件，私人入口未公开）</p>
+</li>
+<li><p>此前质检报告（原对话附件，私人入口未公开）</p>
+</li>
+<li><p><a href="https://github.com/Chenghao0128/gvhmr_experiments">GitHub仓库</a></p>
+</li>
+</ul>
+<h2 id="section-16">附录B 55条完整配对表</h2>
+<table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>20秒</th>
+  <th>40秒</th>
+  <th>20秒VO末次进度</th>
+  <th>40秒VO末次进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>001</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>0/75</td>
+  <td>0/150</td>
+</tr>
+<tr>
+  <td>002</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>003</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>004</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>8/75</td>
+  <td>2/150</td>
+</tr>
+<tr>
+  <td>005</td>
+  <td>success</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td></td>
+  <td>96/150</td>
+</tr>
+<tr>
+  <td>006</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>007</td>
+  <td>success</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td></td>
+  <td>115/150</td>
+</tr>
+<tr>
+  <td>008</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>009</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_underlying_unknown</td>
+  <td>43/75</td>
+  <td>unknown</td>
+</tr>
+<tr>
+  <td>010</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>9/49</td>
+  <td>9/49</td>
+</tr>
+<tr>
+  <td>011</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>012</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>013</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>014</td>
+  <td>success</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td></td>
+  <td>136/137</td>
+</tr>
+<tr>
+  <td>015</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>016</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>8/75</td>
+  <td>8/106</td>
+</tr>
+<tr>
+  <td>017</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>018</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>2/75</td>
+  <td>17/150</td>
+</tr>
+<tr>
+  <td>019</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>21/75</td>
+  <td>25/150</td>
+</tr>
+<tr>
+  <td>020</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>20/75</td>
+  <td>20/150</td>
+</tr>
+<tr>
+  <td>021</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>53/75</td>
+  <td>54/150</td>
+</tr>
+<tr>
+  <td>022</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>38/75</td>
+  <td>134/150</td>
+</tr>
+<tr>
+  <td>023</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>024</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>025</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>0/75</td>
+  <td>0/150</td>
+</tr>
+<tr>
+  <td>026</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>027</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>21/75</td>
+  <td>21/150</td>
+</tr>
+<tr>
+  <td>028</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>15/75</td>
+  <td>8/150</td>
+</tr>
+<tr>
+  <td>029</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>0/75</td>
+  <td>0/145</td>
+</tr>
+<tr>
+  <td>030</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>6/75</td>
+  <td>6/150</td>
+</tr>
+<tr>
+  <td>031</td>
+  <td>success</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td></td>
+  <td>120/132</td>
+</tr>
+<tr>
+  <td>032</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>0/75</td>
+  <td>0/150</td>
+</tr>
+<tr>
+  <td>033</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>13/75</td>
+  <td>13/150</td>
+</tr>
+<tr>
+  <td>034</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>035</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>18/75</td>
+  <td>145/150</td>
+</tr>
+<tr>
+  <td>036</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>037</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>038</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>039</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>success</td>
+  <td>73/75</td>
+  <td></td>
+</tr>
+<tr>
+  <td>040</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>17/75</td>
+  <td>20/150</td>
+</tr>
+<tr>
+  <td>041</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>0/75</td>
+  <td>0/150</td>
+</tr>
+<tr>
+  <td>042</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>11/75</td>
+  <td>10/150</td>
+</tr>
+<tr>
+  <td>043</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>044</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>045</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>48/75</td>
+  <td>48/150</td>
+</tr>
+<tr>
+  <td>046</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>32/75</td>
+  <td>28/150</td>
+</tr>
+<tr>
+  <td>047</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>success</td>
+  <td>3/73</td>
+  <td></td>
+</tr>
+<tr>
+  <td>048</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>15/68</td>
+  <td>10/68</td>
+</tr>
+<tr>
+  <td>049</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>050</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>33/75</td>
+  <td>33/150</td>
+</tr>
+<tr>
+  <td>051</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>1/75</td>
+  <td>2/150</td>
+</tr>
+<tr>
+  <td>052</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>9/75</td>
+  <td>9/150</td>
+</tr>
+<tr>
+  <td>053</td>
+  <td>success</td>
+  <td>success</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>054</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>4/75</td>
+  <td>8/150</td>
+</tr>
+<tr>
+  <td>055</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>A_SimpleVO_null_pose</td>
+  <td>0/75</td>
+  <td>0/150</td>
+</tr>
+</tbody>
+</table>
+</main><button onclick="window.print()">打印 / 导出PDF</button></html>
