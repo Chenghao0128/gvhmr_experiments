@@ -1,0 +1,37 @@
+{
+  "compared_against": "12b531492777ea1353d126cec05edeafecd43fa2",
+  "method": "Git blob SHA-1 across all tracked remote blobs; semantic overlap checked against existing docs",
+  "reused_or_skipped": [
+    {
+      "source": "C:\\Users\\Lenovo\\Desktop\\SAI_work\\hhi_reconstruction\\outputs\\conversation_stage_handoff\\evidence\\bb7067_detail.jpg",
+      "existing_repository_path": "assets/figures/bb7067_identity_switch.jpg",
+      "blob_sha": "5e50e0ec3393e1b924da1b6d295cfd21e30dd802",
+      "action": "reuse_existing_image"
+    },
+    {
+      "source": "C:\\Users\\Lenovo\\Desktop\\SAI_work\\hhi_reconstruction\\outputs\\conversation_stage_handoff\\evidence\\nodlg-girlhug-240x426-23.976fps_e19ea218.jpg",
+      "existing_repository_path": "assets/figures/girlhug_baseline_contact_sheet.jpg",
+      "blob_sha": "9c4f557c8b9a684e437175b4aa9416e84664b988",
+      "action": "reuse_existing_image"
+    },
+    {
+      "source": "C:\\Users\\Lenovo\\Desktop\\SAI_work\\hhi_reconstruction\\outputs\\conversation_stage_handoff\\evidence\\nodlg-handholdWalk-540x960-23.976fps_46479e01.jpg",
+      "existing_repository_path": "assets/figures/handholdwalk_global_drift.jpg",
+      "blob_sha": "5d40ecea0dac8999c02099a02c01029faa53cce9",
+      "action": "reuse_existing_image"
+    },
+    {
+      "source": "C:\\Users\\Lenovo\\Desktop\\SAI_work\\hhi_reconstruction\\outputs\\conversation_stage_handoff\\code_snapshot\\batch_two_person.py",
+      "existing_repository_path": "scripts/batch_two_person.py",
+      "blob_sha": "97c54e58aa3a837aa8fe585be38ac39f8c5d4c0a",
+      "action": "skip_identical_script"
+    }
+  ],
+  "omitted_derivatives": [
+    "standalone HTML derived from REPORT.md",
+    "ZIP distribution archive",
+    "duplicate batch_two_person.py snapshot",
+    "full mp4/PT/model/weights assets"
+  ],
+  "unrelated_dirty_worktree": "preserved; not staged or uploaded"
+}

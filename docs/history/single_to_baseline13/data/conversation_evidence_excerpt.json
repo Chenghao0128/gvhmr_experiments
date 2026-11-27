@@ -1,0 +1,65 @@
+[
+  {
+    "id": "D01",
+    "kind": "本对话用户粘贴的服务器日志",
+    "event": "官方tennis单人运行",
+    "raw": [
+      "[11/23 06:40:38][INFO] [Output Dir]: outputs/demo/tennis",
+      "[11/23 06:41:25][INFO] [Preprocess] End. Time elapsed: 42.93s",
+      "[11/23 06:41:27][INFO] [HMR4D] Elapsed: 0.97s for data-length=10.4s",
+      "[11/23 06:41:55][INFO] [Merge Videos]"
+    ],
+    "qualification": "日志时间按原样保存，不推断服务器时区；不是独立保存的完整终端日志。"
+  },
+  {
+    "id": "D02",
+    "kind": "本对话用户粘贴的服务器日志",
+    "event": "第一条自有视频单人运行",
+    "raw": [
+      "[11/23 07:01:07][INFO] [Output Dir]: outputs/demo/bb7067c8d2b02c588b096a9adcb6ac22",
+      "[11/23 07:01:32][INFO] [Preprocess] End. Time elapsed: 24.06s",
+      "[11/23 07:01:34][INFO] [HMR4D] Elapsed: 0.52s for data-length=3.2s",
+      "[11/23 07:01:43][INFO] [Merge Videos]"
+    ],
+    "qualification": "当时97帧；后续manifest显示源16fps、6.0625秒。3.2秒是97/30的日志口径；最早导出是否改速需找原文件进一步确认。"
+  },
+  {
+    "id": "D03",
+    "kind": "本对话用户粘贴的Tracker源码",
+    "event": "定位官方demo为何只输出一个人",
+    "raw": [
+      "track_history = self.track(video_path)",
+      "id_to_frame_ids, id_to_bbx_xyxys, id_sorted = self.sort_track_length(track_history, video_path)",
+      "track_id = id_sorted[0]"
+    ],
+    "qualification": "get_one_track只选择一个候选；sort_track_length实际返回按框面积累计排序的ID，不是已验证真人身份。"
+  },
+  {
+    "id": "D04",
+    "kind": "用户转述学弟的实验",
+    "event": "关键点归属错误的人工修复案例",
+    "raw": [
+      "73–77帧框还跟着男生，但部分2D关键点跑到女生身上；用第72帧可靠点位局部修正，再跑3D后网格跳人消失。"
+    ],
+    "qualification": "这是转述结果，不是本对话亲自执行和独立复现的实验；不能挪用其帧号到重采样后的其他视频。"
+  },
+  {
+    "id": "D05",
+    "kind": "本对话用户粘贴异常与截图",
+    "event": "自制人工校正工具未跑通",
+    "raw": [
+      "ValueError: 置信度必须在 0–1 之间",
+      "AttributeError: module 'cv2' has no attribute 'VideoCapture'"
+    ],
+    "qualification": "证明导出验证与本机视频读取存在故障；不能进一步断言全部是GUI逻辑错误。用户要求停止依赖这些校正器。"
+  },
+  {
+    "id": "D06",
+    "kind": "本对话用户粘贴批处理终端摘要",
+    "event": "首轮13条完成7条、失败6条",
+    "raw": [
+      "Finished 13 videos; failures=6; previews=/root/projects/GVHMR/outputs/batch_video_baseline/previews"
+    ],
+    "qualification": "本报告已用现存summary及6条原始A.log核验。"
+  }
+]

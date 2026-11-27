@@ -1,0 +1,80 @@
+[
+  {
+    "job": "bb7067c8d2b02c588b096a9adcb6ac22_c86abb8c",
+    "log": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\bb7067c8d2b02c588b096a9adcb6ac22_c86abb8c\\logs\\A.log",
+    "same_vo_exception": true,
+    "tail": [
+      "    T_delta = solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 141, in solve",
+      "    return self.solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 105, in solve",
+      "    Rt = answer.cam2_from_cam1.matrix().astype(np.float32)  # shape (3, 4)",
+      "AttributeError: 'NoneType' object has no attribute 'matrix'"
+    ]
+  },
+  {
+    "job": "nodlg-girlwalkchat-540x960-30fps_6084badf",
+    "log": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-girlwalkchat-540x960-30fps_6084badf\\logs\\A.log",
+    "same_vo_exception": true,
+    "tail": [
+      "    T_delta = solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 141, in solve",
+      "    return self.solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 105, in solve",
+      "    Rt = answer.cam2_from_cam1.matrix().astype(np.float32)  # shape (3, 4)",
+      "AttributeError: 'NoneType' object has no attribute 'matrix'"
+    ]
+  },
+  {
+    "job": "nodlg-handhold-960x540-25fps_26dcf793",
+    "log": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-handhold-960x540-25fps_26dcf793\\logs\\A.log",
+    "same_vo_exception": true,
+    "tail": [
+      "    T_delta = solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 141, in solve",
+      "    return self.solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 105, in solve",
+      "    Rt = answer.cam2_from_cam1.matrix().astype(np.float32)  # shape (3, 4)",
+      "AttributeError: 'NoneType' object has no attribute 'matrix'"
+    ]
+  },
+  {
+    "job": "nodlg-overlookhandshake-3840x2160-24fps_453ebf96",
+    "log": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-overlookhandshake-3840x2160-24fps_453ebf96\\logs\\A.log",
+    "same_vo_exception": true,
+    "tail": [
+      "    T_delta = solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 141, in solve",
+      "    return self.solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 105, in solve",
+      "    Rt = answer.cam2_from_cam1.matrix().astype(np.float32)  # shape (3, 4)",
+      "AttributeError: 'NoneType' object has no attribute 'matrix'"
+    ]
+  },
+  {
+    "job": "nodlg-shakinghands-960x540-25fps_bd90d089",
+    "log": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-shakinghands-960x540-25fps_bd90d089\\logs\\A.log",
+    "same_vo_exception": true,
+    "tail": [
+      "    T_delta = solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 141, in solve",
+      "    return self.solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 105, in solve",
+      "    Rt = answer.cam2_from_cam1.matrix().astype(np.float32)  # shape (3, 4)",
+      "AttributeError: 'NoneType' object has no attribute 'matrix'"
+    ]
+  },
+  {
+    "job": "nodlg-girlhug-240x426-23.976fps_e19ea218",
+    "log": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-girlhug-240x426-23.976fps_e19ea218\\logs\\A.log",
+    "same_vo_exception": true,
+    "tail": [
+      "    T_delta = solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 141, in solve",
+      "    return self.solver.solve(pts0, pts1)",
+      "  File \"/root/projects/GVHMR/hmr4d/utils/preproc/relpose/solver_two_view.py\", line 105, in solve",
+      "    Rt = answer.cam2_from_cam1.matrix().astype(np.float32)  # shape (3, 4)",
+      "AttributeError: 'NoneType' object has no attribute 'matrix'"
+    ]
+  }
+]

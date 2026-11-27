@@ -218,6 +218,9 @@ python scripts/export_hhi_quality.py \
 
 ## 文档导航
 
+- [单人渲染→13条双人基线：完整历史、逐条数据与缺陷（2026-11-28补档）](docs/history/single_to_baseline13/README.md)
+
+
 - [实验时间线](docs/EXPERIMENT_LOG.md)
 - [经验与失败教训](docs/LESSONS_LEARNED.md)
 - [13 条基线复盘](docs/BASELINE_13_REVIEW.md)
