@@ -43,6 +43,8 @@ def video_info(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--job", required=True, type=Path)
+    p.add_argument("--baseline-job", type=Path,
+                   help="Fresh, unmasked run used to include original ViTPose wrists")
     p.add_argument("--quality-dir", required=True, type=Path)
     p.add_argument("--source-video", required=True, type=Path)
     p.add_argument("--plane-dir", required=True, type=Path)
@@ -138,7 +140,7 @@ def main():
         identities={"A":"black dress, orange preview, junior B/generated",
                     "B":"cream dress, blue preview, junior A/fixed reference"},
         original_video=video_info(args.source_video.resolve()), processed_video=video_info(job/"input_30fps.mp4"),
-        frame_mapping="time=processed_frame/30; original_frame≈round(time*original_fps)",
+        frame_mapping="time=processed_frame/30; original_frame��round(time*original_fps)",
         files={"motion":"motion.npz", "quality_aggregate":"quality.npz",
                "tracking_source":"tracking_source.npz",
                "vitpose_confidence":"vitpose_confidence.npz",
@@ -159,6 +161,18 @@ def main():
                       "quality scores are diagnostic values, not calibrated probabilities",
                       "the rebuilt cream reference differs from earlier Kimodo input and must be revalidated"],
         status="Part B candidate with masks and known limitations; visual review required")
+    wrist_note = ""
+    if args.baseline_job is not None:
+        from export_vitpose_wrists import build_payload
+
+        wrist_name = "vitpose_wrists.npz"
+        wrists = build_payload(output, args.baseline_job.resolve(), job, metadata["processed_video"])
+        np.savez_compressed(output / wrist_name, **wrists)
+        metadata["files"]["vitpose_wrists"] = wrist_name
+        wrist_note = (
+            "- `vitpose_wrists.npz`: original A/B left/right wrist XY in processed image pixels, "
+            "aligned to `motion.npz:K_fullimg`, with raw and effective ViTPose scores.\n"
+        )
     (output/"metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     (output/"README.md").write_text(
         "# girlhug v08 fresh rebuild delivery\n\n"
@@ -172,7 +186,7 @@ def main():
         "- `shared_ground_transform.json`: common coordinate and ground convention.\n"
         "- `metadata.json`: identity, method, frame mapping, and limitations.\n"
         "- `preview_*.mp4`: original overlay, shared-ground view, and side-by-side review.\n"
-        "- `diagnostics/`: numerical audit evidence.\n", encoding="utf-8")
+        "- `diagnostics/`: numerical audit evidence.\n" + wrist_note, encoding="utf-8")
     files = []
     for path in sorted(p for p in output.rglob("*") if p.is_file() and p.name != "manifest.json"):
         files.append(dict(path=path.relative_to(output).as_posix(), bytes=path.stat().st_size,

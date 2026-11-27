@@ -32,7 +32,8 @@ def main():
                 "diagnose_girlhug_ground_plane.py", "optimize_girlhug_root_v06.py",
                 "select_girlhug_root_v07.py", "batch_two_person_shared.py",
                 "export_hhi_quality.py", "audit_girlhug_v07.py",
-                "summarize_girlhug_v07_segments.py", "export_girlhug_delivery.py"]
+                "summarize_girlhug_v07_segments.py", "export_girlhug_delivery.py",
+                "export_vitpose_wrists.py"]
     missing = [name for name in required if not (scripts/name).is_file()]
     if missing:
         raise FileNotFoundError(f"Missing scripts: {missing}")
@@ -104,6 +105,7 @@ def main():
                            "--v07", stage04, "--plane-diagnosis", plane_dir,
                            "--output-dir", segment], repo)
     run("Part B package", [py, scripts/"export_girlhug_delivery.py", "--job", stage04,
+                            "--baseline-job", baseline,
                             "--quality-dir", quality, "--source-video", source,
                             "--plane-dir", plane_dir, "--audit-json", audit/"audit.json",
                             "--segment-audit-json", segment/"segment_audit.json",

@@ -1,0 +1,254 @@
+[
+  {
+    "source": "assets/bb7067_identity_switch.jpg",
+    "repository_path": "assets/figures/bb7067_identity_switch.jpg",
+    "decision": "identical content reused",
+    "source_sha256": "82ad6f0007e93564a7828147ad276df3e2827db7a5ded29aae7b0d18510986b4"
+  },
+  {
+    "source": "assets/girlhug_baseline_contact_sheet.jpg",
+    "repository_path": "assets/figures/girlhug_baseline_contact_sheet.jpg",
+    "decision": "identical content reused",
+    "source_sha256": "1ee890fd367549ea1f8446fadf5f6261c30e1576a16929733633e1540c9dabe4"
+  },
+  {
+    "source": "assets/girlhug_v08_metrics.svg",
+    "repository_path": "assets/figures/girlhug_v08_metrics.svg",
+    "decision": "identical content reused",
+    "source_sha256": "5b84a7891676eb48785c57ff50e63b1410e0a443cc24fd36d89f5b5a244e0129"
+  },
+  {
+    "source": "assets/handholdwalk_global_drift.jpg",
+    "repository_path": "assets/figures/handholdwalk_global_drift.jpg",
+    "decision": "identical content reused",
+    "source_sha256": "c85c3fc2a238d74d0d3ecd2beb2c56af366584077bed7aae609db36fdd8a1b1d"
+  },
+  {
+    "source": "sources/013_v04_final_contact.csv",
+    "repository_path": "docs/history/batch55_and_013/tables/013_v04_final_contact.csv",
+    "decision": "identical content reused",
+    "source_sha256": "e1392ed328ec8d31ecbd7a287657724f6cc560fb02c9dfcf66af1dc33ef43fcf"
+  },
+  {
+    "source": "sources/013_v05_root.csv",
+    "repository_path": "docs/history/batch55_and_013/tables/013_v05_root.csv",
+    "decision": "identical content reused",
+    "source_sha256": "acf57ecc99c3ce338a01bacbe6d99a0181e78ea37ced6def8f11e935d5c75c25"
+  },
+  {
+    "source": "sources/apply_baseline13_root_candidates_v01.py",
+    "repository_path": "scripts/apply_baseline13_root_candidates_v01.py",
+    "decision": "identical content reused",
+    "source_sha256": "13641e796767adf9a89d065c282d52e893ee00746bc6c9a5ba663d2decced973"
+  },
+  {
+    "source": "sources/audit_baseline13_cohort.py",
+    "repository_path": "scripts/audit_baseline13_cohort.py",
+    "decision": "current script version reused",
+    "source_sha256": "52c30ddd27ac3c35697731ba41d80cb4a89b8176f358a229262a077605bfe1a2"
+  },
+  {
+    "source": "sources/audit_baseline13_improvement_v01.py",
+    "repository_path": "scripts/audit_baseline13_improvement_v01.py",
+    "decision": "identical content reused",
+    "source_sha256": "d83bed760c65c3804da69d25b811ec1e0023c183e8d6618fe5f5bc2e40fec682"
+  },
+  {
+    "source": "sources/audit_girlhug_v07.py",
+    "repository_path": "scripts/audit_girlhug_v07.py",
+    "decision": "identical content reused",
+    "source_sha256": "199abd070c9c9f619892ff97fb3faa9848a22a77dc259ca4686367be50716429"
+  },
+  {
+    "source": "sources/BASELINE13_BATCH_PIPELINE.md",
+    "repository_path": "docs/BASELINE13_BATCH_PIPELINE.md",
+    "decision": "current document reused",
+    "source_sha256": "cfb30a38f7f02e1c82153c4a081060d743bf9b2754eb1f9fac62b1c7eb9de199"
+  },
+  {
+    "source": "sources/BASELINE13_METHOD_AND_RESULTS_V01.md",
+    "repository_path": "docs/BASELINE13_METHOD_AND_RESULTS_V01.md",
+    "decision": "current document reused",
+    "source_sha256": "513b404fc3a544f312b84befbe262510af294d0f75328055cec24f6bab29ef23"
+  },
+  {
+    "source": "sources/BASELINE_13_REVIEW.md",
+    "repository_path": "docs/BASELINE_13_REVIEW.md",
+    "decision": "identical content reused",
+    "source_sha256": "c4efd5079440d98a104f6394610aec637e79e434e468fa6dc499ed6ce8b67322"
+  },
+  {
+    "source": "sources/BATCH_OPTIMIZATION_PLAN.md",
+    "repository_path": "docs/BATCH_OPTIMIZATION_PLAN.md",
+    "decision": "identical content reused",
+    "source_sha256": "4214eff6b884e59c0b27ca29be1a30b9fa369eb63383ca3141bfecb1576ae3d3"
+  },
+  {
+    "source": "sources/build_baseline13_shared_candidates.py",
+    "repository_path": "scripts/build_baseline13_shared_candidates.py",
+    "decision": "current script version reused",
+    "source_sha256": "c123f1f6c1ecba468a3d855d5a55ff3bd70d2ce4d9d7716d5553e1c0b36ac2dd"
+  },
+  {
+    "source": "sources/compare_baseline13_mesh_ground_v01.py",
+    "repository_path": "scripts/compare_baseline13_mesh_ground_v01.py",
+    "decision": "current script version reused",
+    "source_sha256": "2b8b00de81b164d5648a839e3223765fc210853a94588c442d55787922517f84"
+  },
+  {
+    "source": "sources/DATA_CONTRACT.md",
+    "repository_path": "docs/DATA_CONTRACT.md",
+    "decision": "identical content reused",
+    "source_sha256": "d5df62a75c13b07d4cbe15352f2290f78b495d6a62f901cfd4c79366331ac1bb"
+  },
+  {
+    "source": "sources/diagnose_girlhug_contact.py",
+    "repository_path": "scripts/diagnose_girlhug_contact.py",
+    "decision": "identical content reused",
+    "source_sha256": "e75dc8346a86bb2d6356304b5b96fe0690aed3c89acf6c0a8382c9884c706138"
+  },
+  {
+    "source": "sources/diagnose_girlhug_ground_plane.py",
+    "repository_path": "scripts/diagnose_girlhug_ground_plane.py",
+    "decision": "identical content reused",
+    "source_sha256": "0b3963f30e716dbbb1875253b81a2eb9f4765fbf475f2c6f7d04545c21208180"
+  },
+  {
+    "source": "sources/evaluate_baseline13_modules_v01.py",
+    "repository_path": "scripts/evaluate_baseline13_modules_v01.py",
+    "decision": "identical content reused",
+    "source_sha256": "40be13c2df520a6403e3d87832273b6eb6650778eac8b427c758c9d6bb6a7d11"
+  },
+  {
+    "source": "sources/evaluate_girlhug_geometry.py",
+    "repository_path": "scripts/evaluate_girlhug_geometry.py",
+    "decision": "identical content reused",
+    "source_sha256": "2b466b32e89fa121f774feba45ad2f80239330e45430ca082bb805fd77e7f43f"
+  },
+  {
+    "source": "sources/EXPERIMENT_LOG.md",
+    "repository_path": "docs/EXPERIMENT_LOG.md",
+    "decision": "identical content reused",
+    "source_sha256": "d13265a078b2eb81754d492dbdaf146a65ffafcd4c27a8dcfc4ffce7f3e3800e"
+  },
+  {
+    "source": "sources/export_girlhug_delivery.py",
+    "repository_path": "scripts/export_girlhug_delivery.py",
+    "decision": "current script version reused",
+    "source_sha256": "616e82d0a163fe3cf323e321ce610cd7a2c0740d5a488eeea44e6c0447e9629c"
+  },
+  {
+    "source": "sources/GIRLHUG_V08_CASE_STUDY.md",
+    "repository_path": "docs/GIRLHUG_V08_CASE_STUDY.md",
+    "decision": "identical content reused",
+    "source_sha256": "be633f5e37415e2d26ce35c0f240458457595a72ac300f8fdd14dd0b388f7b4f"
+  },
+  {
+    "source": "sources/GIRLHUG_V08_PARTB_ʹ��˵��.md",
+    "repository_path": "docs/GIRLHUG_V08_PARTB_ʹ��˵��.md",
+    "decision": "identical content reused",
+    "source_sha256": "ee5c08d5db9b7dcbd00d55ebfddedbf41a37e24eb458f93151d3b4dceb545761"
+  },
+  {
+    "source": "sources/LESSONS_LEARNED.md",
+    "repository_path": "docs/LESSONS_LEARNED.md",
+    "decision": "identical content reused",
+    "source_sha256": "800e4151010e54ac3a02fc78ddf12a44dffa23095c99b070521082adfd0a618f"
+  },
+  {
+    "source": "sources/measure_girlhug_ground.py",
+    "repository_path": "scripts/measure_girlhug_ground.py",
+    "decision": "identical content reused",
+    "source_sha256": "c92e6017a56bdaed1b91621df6c20402b029f62ab4d682d8497fde564684c7a3"
+  },
+  {
+    "source": "sources/optimize_girlhug_arm.py",
+    "repository_path": "scripts/optimize_girlhug_arm.py",
+    "decision": "identical content reused",
+    "source_sha256": "3173930cb883531b54e1e57c2266852515148e3eb1b93c3fb52c6f1435b97db2"
+  },
+  {
+    "source": "sources/optimize_girlhug_root_v06.py",
+    "repository_path": "scripts/optimize_girlhug_root_v06.py",
+    "decision": "identical content reused",
+    "source_sha256": "768d01394ddb3bfa9f213d12e2b5ae61a4e0d5882c40b7482bca0d1c9ba1d7c8"
+  },
+  {
+    "source": "sources/package_girlhug_partb_delivery.py",
+    "repository_path": "scripts/package_girlhug_partb_delivery.py",
+    "decision": "identical content reused",
+    "source_sha256": "5a192ce30de68fc8a96481f29bf209839f68d5b8fbe1d38cd1b4d05a1102b651"
+  },
+  {
+    "source": "sources/plan_baseline13_repairs.py",
+    "repository_path": "scripts/plan_baseline13_repairs.py",
+    "decision": "current script version reused",
+    "source_sha256": "151d921adf10e00baf38ae5f535f35cc01c89e3602adf35aad0091f75fe2e1d8"
+  },
+  {
+    "source": "sources/rebuild_girlhug_v08.py",
+    "repository_path": "scripts/rebuild_girlhug_v08.py",
+    "decision": "current script version reused",
+    "source_sha256": "bbb9c6211b3ad4de1d1be5229a9c94da65ac0d1411367f797da80993c33a1227"
+  },
+  {
+    "source": "sources/render_baseline13_shared_candidates.py",
+    "repository_path": "scripts/render_baseline13_shared_candidates.py",
+    "decision": "current script version reused",
+    "source_sha256": "f6b8dd0f58c12069cb6aa32a3eeebed08c61fe16948cf23e9a61ebdc8b320375"
+  },
+  {
+    "source": "sources/report_complete.md",
+    "repository_path": "docs/history/batch55_and_013/REPORT.md",
+    "decision": "existing stage report reused",
+    "source_sha256": "6a1533e844762196d9b80a43f50cbaa4e4b80c4bb90c88b7c1a8f54862c8d652"
+  },
+  {
+    "source": "sources/REPRODUCIBILITY.md",
+    "repository_path": "docs/REPRODUCIBILITY.md",
+    "decision": "identical content reused",
+    "source_sha256": "804e6c769eb77baaa21993c81c5ee57da409c2e40eb0e4bcfe6a772308b69e7c"
+  },
+  {
+    "source": "sources/run_baseline13_pilot.py",
+    "repository_path": "scripts/run_baseline13_pilot.py",
+    "decision": "current script version reused",
+    "source_sha256": "b9db10ff5f3675f57d0fa90f5ccd68683d4b1d5ca2bda17aa955e44860bd90be"
+  },
+  {
+    "source": "sources/run_baseline13_pose_trials.py",
+    "repository_path": "scripts/run_baseline13_pose_trials.py",
+    "decision": "current script version reused",
+    "source_sha256": "216752e1be5e1a2462e42f853f17451df99911e941f3af4bec6d0954e77412bb"
+  },
+  {
+    "source": "sources/screen_baseline13_shared_ground.py",
+    "repository_path": "scripts/screen_baseline13_shared_ground.py",
+    "decision": "current script version reused",
+    "source_sha256": "ac17ecbc09b08b85d500e402372834c1a9e71cd68150c19439f3c38b23806ba0"
+  },
+  {
+    "source": "sources/screen_baseline13_shared_ground_v02.py",
+    "repository_path": "scripts/screen_baseline13_shared_ground_v02.py",
+    "decision": "identical content reused",
+    "source_sha256": "ab7c879f30d49e63d6654f3cb456f61bb1421984fc4f22fec4c2dadc8c3c17db"
+  },
+  {
+    "source": "sources/SCRIPT_INDEX.md",
+    "repository_path": "docs/SCRIPT_INDEX.md",
+    "decision": "identical content reused",
+    "source_sha256": "dfaab5fc67cafef1d9982b9fce8d4faf42185deb4e44ea89c20ca123cefa01d4"
+  },
+  {
+    "source": "sources/select_girlhug_root_v07.py",
+    "repository_path": "scripts/select_girlhug_root_v07.py",
+    "decision": "identical content reused",
+    "source_sha256": "84842491e8a933c55cd9d9cfcc519dd343b9ab126b20506e33b552318e38d21b"
+  },
+  {
+    "source": "sources/summarize_girlhug_v07_segments.py",
+    "repository_path": "scripts/summarize_girlhug_v07_segments.py",
+    "decision": "identical content reused",
+    "source_sha256": "4c728ceaabb8550f8e3426446515d8e761a238a3143fff1a2c2409f14643fbee"
+  }
+]

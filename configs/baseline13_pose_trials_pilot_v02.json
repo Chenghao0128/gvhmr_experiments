@@ -1,0 +1,12 @@
+{
+  "schema": "baseline13_pose_trials_v01",
+  "frame_range_convention": "[start, stop), stop excluded",
+  "trials": [
+    {
+      "job_id": "nodlg-embrace-1280x720-23.976fps_3ff03cae",
+      "person": "A",
+      "ranges": [[312, 323], [357, 364], [430, 450]],
+      "reason": "Diagnostic only: A shoulder/hip pose duplicates B across three short windows; third coincides with missing B direct detections; confirm pose ownership against original video before acceptance"
+    }
+  ]
+}
