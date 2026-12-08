@@ -251,3 +251,7 @@ python scripts/export_hhi_quality.py \
 [本阶段详细记录](docs/history/batch55_and_013/README.md)包含55条20／40秒配对实验、013 v1—v05迭代、Part B试交付与13条Root候选审计。该阶段已形成分镜、地面、接地与稳定化模块经验，自动多问题修复仍待完成。girlhug的本轮批候选未超过已有v08，作为负结果记录。
 
 ![013 contact and root stability](docs/history/batch55_and_013/figures/03_contact_and_stability.png)
+
+## 云电脑多模型部署准备
+
+[WHAM／TRAM／SAM 3D Body 部署记录](research/model_deployment/README.md)：2026-12-09已取得用户回传的48GB显存云电脑资源检查，官方要求已核对；独立环境安装与模型示例尚未执行，部署方案待确认。
