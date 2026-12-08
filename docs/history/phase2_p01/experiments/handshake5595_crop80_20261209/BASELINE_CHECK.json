@@ -1,0 +1,82 @@
+{
+  "review_date": "2026-12-09",
+  "source_type": "Local historical JSON files independently read; no model run, media decode or PT parsing.",
+  "files": [
+    {
+      "name": "tracking_summary.json",
+      "path": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-handshake-640x360-29.97fps_5595df70\\tracking_summary.json",
+      "sha256": "fc3b4483634e554d5708510d328fce41ddef79ef46d03ecd626990f96fb72d79"
+    },
+    {
+      "name": "manifest.json",
+      "path": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-handshake-640x360-29.97fps_5595df70\\manifest.json",
+      "sha256": "39ed15a7d3024c2827f1febb06e4fa3ec7c5b433834b72fa58a6e08aa8d7e8e9"
+    },
+    {
+      "name": "result.json",
+      "path": "E:\\SAI_work\\hhi_reconstruction\\GVHMR\\batch_video_baseline\\jobs\\nodlg-handshake-640x360-29.97fps_5595df70\\result.json",
+      "sha256": "511c68017bbccfba9c6751c6753be981b7d2a70189051a63f2f7d6bd1aa00b42"
+    }
+  ],
+  "baseline_selection": {
+    "A": 1,
+    "B": 4
+  },
+  "range": {
+    "start": 80,
+    "end": 234,
+    "frame_count": 155,
+    "coordinate_system": "Original processed 30fps frame indices; source-frame alignment not yet visually verified."
+  },
+  "selected_tracks": [
+    {
+      "role": "A",
+      "track_id": 1,
+      "observed_in_80_234": 155,
+      "missing_frames": [],
+      "whole_video_observed_frames": 235,
+      "whole_video_first_frame": 0,
+      "whole_video_last_frame": 234
+    },
+    {
+      "role": "B",
+      "track_id": 4,
+      "observed_in_80_234": 155,
+      "missing_frames": [],
+      "whole_video_observed_frames": 166,
+      "whole_video_first_frame": 69,
+      "whole_video_last_frame": 234
+    }
+  ],
+  "total_frames": 235,
+  "fewer_than_two_detections": 64,
+  "baseline_manifest": {
+    "source_relative_path": "pexels/handshake/nodlg-handshake-640x360-29.97fps.mp4",
+    "signature": {
+      "version": "hhi_batch_baseline_v1",
+      "source_sha256": "55963e19ce367bfac36c03bacd65c77dd06f74bfd0063dcc502c730bd9160b4e",
+      "camera": "moving",
+      "max_side": 1280
+    },
+    "source_metadata": {
+      "frames": 235,
+      "width": 640,
+      "height": 360,
+      "fps": 29.97002997002997,
+      "duration_seconds": 7.841166666666667
+    },
+    "processed_metadata": {
+      "frames": 235,
+      "width": 640,
+      "height": 360,
+      "fps": 30,
+      "duration_seconds": 7.833333333333333
+    }
+  },
+  "limitations": [
+    "The audited [80,234] interval is in original processed 30fps frames, not a verified source-frame correspondence.",
+    "Coverage is history presence, not verified real-person identity or pose accuracy.",
+    "Cropped-run JSON and media have not been independently read; its numbers remain user-reported.",
+    "frames_with_fewer_than_two_detections is a saved summary field, not proof of pre-tracker detector candidates or scores."
+  ]
+}
