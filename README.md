@@ -12,6 +12,8 @@
 
 当前已确认轨迹碎片化、固定 A/B 绑定的观测覆盖缺陷等现象，尚无已确认的真实身份错误关联／交换案例；002 仍是局部核验的正常对照候选。详见[证据路径与矩阵](docs/history/phase2_p01/EVIDENCE_INDEX.md)、[原子任务卡规范](docs/history/phase2_p01/TASK_CARD_STANDARD.md)和[去重记录](docs/history/phase2_p01/DEDUPLICATION.json)。本次仅归档研究文档，不修改代码、不上传视频或权重、不执行 S02。
 
+[逐项实验任务卡／结果总表](docs/history/phase2_p01/TASK_INDEX.md)：已补存 AT001、AT002 原卡和回传结果；后续用户提供的任务卡、结果及明确验收意见按[归档约定](docs/history/phase2_p01/ARCHIVING_POLICY.md)保存本地 Markdown 并提交推送。
+
 ## 前阶段结论
 
 - 已在 RTX 3090 上跑通 GVHMR 官方示例、自有视频和双人批处理。

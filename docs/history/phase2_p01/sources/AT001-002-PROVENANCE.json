@@ -1,0 +1,16 @@
+{
+  "archive_id": "HHI-P01-AT001-002-Archive",
+  "received_date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "source": "User-provided attachment: 已粘贴的文本.txt",
+  "source_sha256": "00fcdfd21a561da6828488689f79ae60c1ba918a3cb3ca78df0c7d440a09146e",
+  "source_bytes": 20955,
+  "full_source": "AT001-002-Archive.md",
+  "extraction": "Task cards and work-returned result sections extracted from the user-provided combined archive. Unresolved-items sections retained with results. No independent server originals or new reviews claimed.",
+  "historic_status": "Completed and accepted, as stated in user-provided archive.",
+  "original_heading_policy": "Original numbered task-card sections preserved; later seven-section standard applies to future cards.",
+  "original_server_project": "/home/dexcel/chenhao_hhi/projects/GVHMR",
+  "original_code_commit": "ee960bb",
+  "new_experiment_run": false,
+  "code_modified": false
+}
