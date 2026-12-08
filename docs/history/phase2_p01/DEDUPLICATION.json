@@ -1,0 +1,294 @@
+{
+  "archive_id": "HHI-Phase2-Handoff-002",
+  "archived_date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "repository": "Chenghao0128/gvhmr_experiments",
+  "base_commit": "11616c75b4a17b2fb70a5c6b48a6c90bdbbc686f",
+  "scope": "Research documents only. No experiment code, videos, weights, PT, ZIP or full results uploaded. No S02 execution.",
+  "source_conversation": {
+    "id": "6b179823-72ec-83ee-a687-33d32e49b579",
+    "title": "P01研究任务规划",
+    "available_turns": 10,
+    "older_cursor": null,
+    "messages": {
+      "handoff_001": "355f3852-5f80-405c-b3bb-159d55517d3b (user)",
+      "at004_report": "36b4dc58-ef3e-49ed-b46d-448222dd2fc3 (user)",
+      "task_card_standard": "d15caf2a-10fc-495c-bc64-9999499ca08b",
+      "roadmap_revision": "6e62bb80-4deb-4e56-861b-223b4efaf362",
+      "s01_conditional_review": "bbeeae2a-1872-4d40-b715-c0a0ad22079d",
+      "s02_card": "2f18fc0d-8ecc-48c5-8d10-1b979b69d670",
+      "handoff_002": "fccf9e0b-018c-421e-ac99-89356463f5b3"
+    }
+  },
+  "reused_existing": [
+    {
+      "path": "docs/history/single_to_baseline13/README.md",
+      "purpose": "Early baseline, metadata, source catalogs and summaries; do not copy again"
+    },
+    {
+      "path": "docs/history/girlhug_v08_to_baseline13/README.md",
+      "purpose": "Existing V08 history retained, not current P01 sample"
+    },
+    {
+      "path": "docs/history/batch55_and_013/README.md",
+      "purpose": "55/013 history, tables and server path caveats reused"
+    },
+    {
+      "path": "docs/history/batch55_and_013/REPORT.md",
+      "purpose": "Detailed prior exploration and limitations; preserve original"
+    },
+    {
+      "path": "docs/BASELINE13_METHOD_AND_RESULTS_V01.md",
+      "purpose": "Existing prior report; P01 archive links older history instead of duplicating"
+    },
+    {
+      "path": "docs/LESSONS_LEARNED.md",
+      "purpose": "Existing evidence-first and version-preservation principles reused"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "purpose": "Existing installation/reproduction instructions not repeated as new experiments"
+    },
+    {
+      "path": "assets/figures",
+      "purpose": "Existing figures retained; no new or repeated image/video assets"
+    },
+    {
+      "path": "scripts",
+      "purpose": "No script snapshots or experiment code changes"
+    },
+    {
+      "path": "docs/history/single_to_baseline13/REPORT.md",
+      "purpose": "Existing area-based selection and late-entry observations are acknowledged as historical, not claimed as first discoveries"
+    }
+  ],
+  "local_source_root": "E:\\SAI_work\\HHI-P01-AT004-S01-demo-0oj_6_8t",
+  "source_files": [
+    {
+      "path": "HHI-P01-AT004-S01-Multi-Case-Visual-Evidence.md",
+      "bytes": 10506,
+      "sha256": "eb7f63dfb7bb1cc0fe810535d257d9025ff6727c72a0205df064f78f68a31de2",
+      "archived_as": "sources/HHI-P01-AT004-S01-Multi-Case-Visual-Evidence.md"
+    },
+    {
+      "path": "ID_INDEX.md",
+      "bytes": 1361,
+      "sha256": "7015815ae4fe12ae8e82c43b95b1c48ecb89c1df34f4d11360fdc405273d83e7",
+      "archived_as": "sources/ID_INDEX.md"
+    },
+    {
+      "path": "INDEX.md",
+      "bytes": 4158,
+      "sha256": "3543bbeb8f0080bcf9f95524acf9f3866f18ffaa077870d97965cdf57eb92405",
+      "archived_as": "sources/INDEX.md"
+    },
+    {
+      "path": "girlwalkchat/case.json",
+      "bytes": 1185,
+      "sha256": "d54fbf8a9069c5df58d841d91568c6477957f77e14c167ce9fd32bcd3e7d8f0e",
+      "archived_as": "sources/case_metadata.json"
+    },
+    {
+      "path": "008/case.json",
+      "bytes": 1191,
+      "sha256": "0b86cdb3adcc90c47fbceaf29171d6a52520e75baff6a74a70ba344e6a66f981",
+      "archived_as": "sources/case_metadata.json"
+    },
+    {
+      "path": "embrace/case.json",
+      "bytes": 1163,
+      "sha256": "6778accc7b1ce358d57869213720bc17795fa00364aa95fe4fb1cce7336ce6d5",
+      "archived_as": "sources/case_metadata.json"
+    },
+    {
+      "path": "handshake5595/case.json",
+      "bytes": 1156,
+      "sha256": "f149ddcec8fdf415871ecc81d35ad12f0d6e58f9b33995cc1a13dee89d43a55d",
+      "archived_as": "sources/case_metadata.json"
+    },
+    {
+      "path": "002_control_candidate/case.json",
+      "bytes": 1031,
+      "sha256": "65b5c6bdf3930f2fe3d3dc3fb01da3cc9425aa9e15316119791a00d31f56bf17",
+      "archived_as": "sources/case_metadata.json"
+    }
+  ],
+  "source_snapshot_policy": "Markdown source snapshots preserve their text. Five case.json objects are aggregated with source hashes. Historical source video hashes are metadata, not independently recomputed in this archive.",
+  "conflict_resolution": [
+    "Original AT004 permission to enter AT005 was superseded by later S01/S02 review; do not auto-start AT005.",
+    "S01 report sections 9/10 and ID_INDEX supersede early text that says other observed_IDs videos are not made.",
+    "Use revised roadmap AT007 literature/module screening, AT008 minimal replacement, AT009 generalization.",
+    "Track first/last frame ranges are not per-frame continuity assertions.",
+    "Current server paths and historical /root paths require existence checks; do not silently remap."
+  ],
+  "validation": {
+    "remote_tree_truncated": false,
+    "source_documents_read": true,
+    "seven_section_card_preserved": true,
+    "local_video_existence_checked": 30,
+    "local_videos_missing_or_empty": 0,
+    "media_decode_or_visual_review_rerun": false,
+    "ffprobe_rerun": false,
+    "server_accessed": false,
+    "models_rerun": false,
+    "code_modified": false,
+    "experimental_results_independently_revalidated": false,
+    "repository_markdown_files_inspected": 19,
+    "relative_markdown_links_checked": 39,
+    "broken_relative_links": 0,
+    "original_s02_card_body_preserved": true,
+    "legacy_encoding_limit": "Three prior Markdown documents contain replacement characters through both utf-8 and base64 connector reads. Readable adjacent indexes are reused; damaged passages are not claimed as semantically verified, and old bytes are left untouched."
+  },
+  "local_video_inventory": [
+    {
+      "path": "girlwalkchat/evidence/girlwalkchat_observed_IDs_f105-195.mp4",
+      "exists": true,
+      "bytes": 2970383
+    },
+    {
+      "path": "girlwalkchat/identity_break_f105-195/input_processed.mp4",
+      "exists": true,
+      "bytes": 1770967
+    },
+    {
+      "path": "girlwalkchat/identity_break_f105-195/baseline_incam.mp4",
+      "exists": true,
+      "bytes": 2397346
+    },
+    {
+      "path": "girlwalkchat/identity_break_f105-195/baseline_global.mp4",
+      "exists": true,
+      "bytes": 781596
+    },
+    {
+      "path": "girlwalkchat/identity_break_f105-195/baseline_compare.mp4",
+      "exists": true,
+      "bytes": 4302365
+    },
+    {
+      "path": "008/black_person_ID2_to_ID4_f245-280/input_processed.mp4",
+      "exists": true,
+      "bytes": 2158174
+    },
+    {
+      "path": "008/black_person_ID2_to_ID4_f245-280/baseline_incam.mp4",
+      "exists": true,
+      "bytes": 2288167
+    },
+    {
+      "path": "008/black_person_ID2_to_ID4_f245-280/baseline_global.mp4",
+      "exists": true,
+      "bytes": 806630
+    },
+    {
+      "path": "008/black_person_ID2_to_ID4_f245-280/baseline_compare.mp4",
+      "exists": true,
+      "bytes": 1883258
+    },
+    {
+      "path": "008/black_person_ID2_to_ID4_f245-280/observed_IDs.mp4",
+      "exists": true,
+      "bytes": 2423380
+    },
+    {
+      "path": "008/blue_person_ID1_to_ID5_f465-505/input_processed.mp4",
+      "exists": true,
+      "bytes": 2862437
+    },
+    {
+      "path": "008/blue_person_ID1_to_ID5_f465-505/baseline_incam.mp4",
+      "exists": true,
+      "bytes": 3047100
+    },
+    {
+      "path": "008/blue_person_ID1_to_ID5_f465-505/baseline_global.mp4",
+      "exists": true,
+      "bytes": 951264
+    },
+    {
+      "path": "008/blue_person_ID1_to_ID5_f465-505/baseline_compare.mp4",
+      "exists": true,
+      "bytes": 2456526
+    },
+    {
+      "path": "008/blue_person_ID1_to_ID5_f465-505/observed_IDs.mp4",
+      "exists": true,
+      "bytes": 3257107
+    },
+    {
+      "path": "embrace/incam_jump_f285-340/input_processed.mp4",
+      "exists": true,
+      "bytes": 1038999
+    },
+    {
+      "path": "embrace/incam_jump_f285-340/baseline_incam.mp4",
+      "exists": true,
+      "bytes": 1212009
+    },
+    {
+      "path": "embrace/incam_jump_f285-340/baseline_global.mp4",
+      "exists": true,
+      "bytes": 665876
+    },
+    {
+      "path": "embrace/incam_jump_f285-340/baseline_compare.mp4",
+      "exists": true,
+      "bytes": 1122349
+    },
+    {
+      "path": "embrace/incam_jump_f285-340/observed_IDs.mp4",
+      "exists": true,
+      "bytes": 1591499
+    },
+    {
+      "path": "handshake5595/late_entry_f000-090/input_processed.mp4",
+      "exists": true,
+      "bytes": 571897
+    },
+    {
+      "path": "handshake5595/late_entry_f000-090/baseline_incam.mp4",
+      "exists": true,
+      "bytes": 1018649
+    },
+    {
+      "path": "handshake5595/late_entry_f000-090/baseline_global.mp4",
+      "exists": true,
+      "bytes": 599451
+    },
+    {
+      "path": "handshake5595/late_entry_f000-090/baseline_compare.mp4",
+      "exists": true,
+      "bytes": 1603765
+    },
+    {
+      "path": "handshake5595/late_entry_f000-090/observed_IDs.mp4",
+      "exists": true,
+      "bytes": 1086260
+    },
+    {
+      "path": "002_control_candidate/control_f520-550/input_processed.mp4",
+      "exists": true,
+      "bytes": 551208
+    },
+    {
+      "path": "002_control_candidate/control_f520-550/baseline_incam.mp4",
+      "exists": true,
+      "bytes": 698433
+    },
+    {
+      "path": "002_control_candidate/control_f520-550/baseline_global.mp4",
+      "exists": true,
+      "bytes": 436617
+    },
+    {
+      "path": "002_control_candidate/control_f520-550/baseline_compare.mp4",
+      "exists": true,
+      "bytes": 624792
+    },
+    {
+      "path": "002_control_candidate/control_f520-550/observed_IDs.mp4",
+      "exists": true,
+      "bytes": 921437
+    }
+  ]
+}

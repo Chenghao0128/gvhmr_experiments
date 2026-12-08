@@ -1,0 +1,195 @@
+{
+  "note": "原 case.json 内容汇集；signature.source_sha256 为历史 manifest 记录，本次未重新核验源视频。",
+  "cases": [
+    {
+      "source_path": "girlwalkchat/case.json",
+      "source_file_sha256": "D54FBF8A9069C5DF58D841D91568C6477957F77E14C167CE9FD32BCD3E7D8F0E",
+      "case": "girlwalkchat",
+      "job": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_video_static_retry/jobs/nodlg-girlwalkchat-540x960-30fps_6084badf",
+      "source_relative_path": "pexels/handhold/nodlg-girlwalkchat-540x960-30fps.mp4",
+      "source_metadata": {
+        "frames": 298,
+        "width": 540,
+        "height": 960,
+        "fps": 30,
+        "duration_seconds": 9.933333333333334
+      },
+      "processed_metadata": {
+        "frames": 298,
+        "width": 540,
+        "height": 960,
+        "fps": 30,
+        "duration_seconds": 9.933333333333334
+      },
+      "signature": {
+        "version": "hhi_batch_baseline_v1",
+        "source_sha256": "129fe320ab4021d1bb3f3fc125714a292e29c6762fac62b73534ad5a74591fb5",
+        "camera": "static",
+        "max_side": 1280
+      },
+      "segments_inclusive": [
+        {
+          "name": "identity_break_f105-195",
+          "start_frame": 105,
+          "end_frame": 195
+        }
+      ],
+      "finding": "ID 2 对应白外套人物；第 133 帧已无观测；第 167 帧 ID 4 对应重新显露的白外套人物；ID 3 是背景第三人。",
+      "status": "轨迹断裂与新 ID 承接已确认；检测或关联根因待查",
+      "input_note": "input_processed.mp4 是处理视频的短片，不是原始源文件"
+    },
+    {
+      "source_path": "008/case.json",
+      "source_file_sha256": "0B86CDB3ADCC90C47FBCEAF29171D6A52520E75BAFF6A74A70BA344E6A66F981",
+      "case": "008",
+      "job": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_hhi_new55_pilot/clips20-40/jobs/008_e7882c87",
+      "source_relative_path": "008.mp4",
+      "source_metadata": {
+        "frames": 600,
+        "width": 1280,
+        "height": 720,
+        "fps": 29.97002997002997,
+        "duration_seconds": 20.02
+      },
+      "processed_metadata": {
+        "frames": 601,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "duration_seconds": 20.033333333333335
+      },
+      "signature": {
+        "version": "hhi_batch_baseline_v1",
+        "source_sha256": "360aee59adf191f830e21cbe3db60dac3468f61be464d01d025d1d43d42b3e0e",
+        "camera": "moving",
+        "max_side": 1280
+      },
+      "segments_inclusive": [
+        {
+          "name": "black_person_ID2_to_ID4_f245-280",
+          "start_frame": 245,
+          "end_frame": 280
+        },
+        {
+          "name": "blue_person_ID1_to_ID5_f465-505",
+          "start_frame": 465,
+          "end_frame": 505
+        }
+      ],
+      "finding": "黑衣人物 ID 2→4；蓝衣人物 ID 1→5；第 478 帧 ID 1 历史框明显缩小。",
+      "status": "两位目标人物各自轨迹断裂已由历史框与图集交叉核验",
+      "input_note": "input_processed.mp4 是处理视频的短片，不是原始源文件"
+    },
+    {
+      "source_path": "embrace/case.json",
+      "source_file_sha256": "6778ACCC7B1CE358D57869213720BC17795FA00364AA95FE4FB1CCE7336CE6D5",
+      "case": "embrace",
+      "job": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_video_baseline/jobs/nodlg-embrace-1280x720-23.976fps_3ff03cae",
+      "source_relative_path": "pexels/hug/nodlg-embrace-1280x720-23.976fps.mp4",
+      "source_metadata": {
+        "frames": 382,
+        "width": 1280,
+        "height": 720,
+        "fps": 23.976023976023978,
+        "duration_seconds": 15.932583333333332
+      },
+      "processed_metadata": {
+        "frames": 478,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "duration_seconds": 15.933333333333334
+      },
+      "signature": {
+        "version": "hhi_batch_baseline_v1",
+        "source_sha256": "be4832dadc65f674654aaf1bd5cd4fc8dc398cebe365562870e014c7fa0f138b",
+        "camera": "moving",
+        "max_side": 1280
+      },
+      "segments_inclusive": [
+        {
+          "name": "incam_jump_f285-340",
+          "start_frame": 285,
+          "end_frame": 340
+        }
+      ],
+      "finding": "第 310–312 帧仅 ID 1 有观测；第 313–320 帧仅 ID 2 有观测；同期 INCAM 橙色人体明显异常。",
+      "status": "渲染异常已确认；跟踪与重建之间的因果关系待查",
+      "input_note": "input_processed.mp4 是处理视频的短片，不是原始源文件"
+    },
+    {
+      "source_path": "handshake5595/case.json",
+      "source_file_sha256": "F149DDCEC8FDF415871ECC81D35AD12F0D6E58F9B33995CC1A13DEE89D43A55D",
+      "case": "handshake5595",
+      "job": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_video_baseline/jobs/nodlg-handshake-640x360-29.97fps_5595df70",
+      "source_relative_path": "pexels/handshake/nodlg-handshake-640x360-29.97fps.mp4",
+      "source_metadata": {
+        "frames": 235,
+        "width": 640,
+        "height": 360,
+        "fps": 29.97002997002997,
+        "duration_seconds": 7.841166666666667
+      },
+      "processed_metadata": {
+        "frames": 235,
+        "width": 640,
+        "height": 360,
+        "fps": 30,
+        "duration_seconds": 7.833333333333333
+      },
+      "signature": {
+        "version": "hhi_batch_baseline_v1",
+        "source_sha256": "55963e19ce367bfac36c03bacd65c77dd06f74bfd0063dcc502c730bd9160b4e",
+        "camera": "moving",
+        "max_side": 1280
+      },
+      "segments_inclusive": [
+        {
+          "name": "late_entry_f000-090",
+          "start_frame": 0,
+          "end_frame": 90
+        }
+      ],
+      "finding": "第二人后入镜，选中的 B=ID 4 从第 69 帧才有观测；第 0 帧已有蓝色 B 重建人体。",
+      "status": "入镜前生成 B 重建已确认；尚未发现选错目标人物",
+      "input_note": "input_processed.mp4 是处理视频的短片，不是原始源文件"
+    },
+    {
+      "source_path": "002_control_candidate/case.json",
+      "source_file_sha256": "65B5C6BDF3930F2FE3D3DC3FB01DA3CC9425AA9E15316119791A00D31F56BF17",
+      "case": "002_control_candidate",
+      "job": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_hhi_new55_pilot/clips20-40/jobs/002_27588992",
+      "source_relative_path": "002.mp4",
+      "source_metadata": {
+        "frames": 480,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "duration_seconds": 20
+      },
+      "processed_metadata": {
+        "frames": 600,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "duration_seconds": 20
+      },
+      "signature": {
+        "version": "hhi_batch_baseline_v1",
+        "source_sha256": "c9a5d92db338642c9512ddba545e2428c49aa89421c11feca48d728f750932a5",
+        "camera": "moving",
+        "max_side": 1280
+      },
+      "segments_inclusive": [
+        {
+          "name": "control_f520-550",
+          "start_frame": 520,
+          "end_frame": 550
+        }
+      ],
+      "finding": "A=ID 1、B=ID 2 均覆盖 600 帧；已抽查片段中两位真人与重建对应稳定。",
+      "status": "正常对照候选；未对全片作 PASS 判定",
+      "input_note": "input_processed.mp4 是处理视频的短片，不是原始源文件"
+    }
+  ]
+}

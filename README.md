@@ -6,7 +6,13 @@
 
 ![Girlhug V08 metrics](assets/figures/girlhug_v08_metrics.svg)
 
-## 当前结论
+## 2026-12-09 · 第二阶段 P01 当前接续点
+
+[HHI-Phase2-Handoff-002 节点交接](docs/history/phase2_p01/README.md)记录问题驱动研究、AT001–AT004-S01 历史及证据边界。AT001–AT003 已验收，AT004 已完成，AT004-S01 有条件通过；[AT004-S02 完整七段任务卡](docs/history/phase2_p01/AT004-S02-TASK-CARD.md)已设计、尚未验收。下一项为 S02；AT005–AT009 未启动，依次为机制溯源、原因验证、论文与模块调研、最小替换和多样本验证。
+
+当前已确认轨迹碎片化、固定 A/B 绑定的观测覆盖缺陷等现象，尚无已确认的真实身份错误关联／交换案例；002 仍是局部核验的正常对照候选。详见[证据路径与矩阵](docs/history/phase2_p01/EVIDENCE_INDEX.md)、[原子任务卡规范](docs/history/phase2_p01/TASK_CARD_STANDARD.md)和[去重记录](docs/history/phase2_p01/DEDUPLICATION.json)。本次仅归档研究文档，不修改代码、不上传视频或权重、不执行 S02。
+
+## 前阶段结论
 
 - 已在 RTX 3090 上跑通 GVHMR 官方示例、自有视频和双人批处理。
 - 首批 13 条视频中，7 条移动相机流程完成；6 条在 SimpleVO 两视图求解处失败，静态相机重试均完成。
@@ -208,7 +214,7 @@ python scripts/export_hhi_quality.py \
 5. 所有候选修复必须通过数值门槛、接缝检查和视觉复核；失败时自动回退。
 6. 不凭单目视频声称获得真实三维真值；共同地面和世界坐标必须标明来源与限制。
 
-## 下一步
+## 前阶段下一步设想（历史保留）
 
 - 将 Girlhug 中的固定帧窗口改造成指标驱动的异常窗口发现。
 - 在 Embrace、BB7067、HandholdWalk、OldmanHandshake 上进行 5 条 Pilot 批优化。
