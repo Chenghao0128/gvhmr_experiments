@@ -1,0 +1,7 @@
+case,frame_window,confirmed_earliest_layer,observation,identity_effect,confidence_limit,AT006_minimal_check,evidence
+bb7067,56-90,post_NMS_detection,"f56起独立人框合并为单一框; f59 ID1接混合框而f60 ID2接混合框; f40-90无额外0.1-0.5候选",B_ID1最终停在f59而A_ID2持续,"无法区分原始检测与NMS贡献;关联代价未记录",检查遮挡帧原始检测及NMS前后候选并控制关联对照,bb7067/f059_three_layers.jpg
+girlwalkchat,132-167,threshold_and_track_lifecycle,"f133白外套候选0.277被0.5过滤; ID2 f133 Lost且f163 Removed; f166新ID4激活f167输出",B_ID2未继承白外套的ID4,"降低阈值后是否能维持同一ID尚未测试",针对f130-167单项低阈值重放及保留期对照并检验动态A_B承接,girlwalkchat/f133_three_layers.jpg
+008_black,260-265,association_or_track_management,"f261低分0.407不入基线; f264黑衣候选0.732进入跟踪器但旧ID2仍Lost且新ID4激活",固定B_ID4只覆盖后段且前段ID2未继承,"匹配代价和门控未记录;不能判定具体关联分支",输出f260-265的匹配代价门控和未匹配列表并做单因素关联对照,008/f264_three_layers.jpg
+008_blue,477-479,detection_box_and_association,"f478候选含头部0.706和较长框0.622;旧ID1接头部而ID5由另一个候选新建; f479 ID1 Lost",固定A_ID1截断而后段由ID5接续,"较长框在遮挡下是否完整覆盖同一真人需人工审视;代价未记录",检查双候选的关联分数和NMS后重复框处理,008/f478_three_layers.jpg
+002,0-599,relative_stable_control,"两个目标ID1和ID2各600帧;f540背景墙面人物小图出现0.465低分候选",A_B持续覆盖全片,"仅P01相对稳定对照;不代表3D质量正常",复用同诊断配置验证干预是否破坏A_B身份稳定,002/f540_three_layers.jpg
+
