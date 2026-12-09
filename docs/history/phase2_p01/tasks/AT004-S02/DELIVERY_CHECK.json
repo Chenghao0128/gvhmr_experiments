@@ -1,0 +1,339 @@
+{
+  "evidence_root": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT004-S02-q8_cmkpg",
+  "summaries": {
+    "bb7067_baseline": {
+      "total_frames": 182,
+      "selection": {
+        "A": 2,
+        "B": 1
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "observed_frames": 176,
+          "coverage": 0.967032967032967,
+          "first_frame": 0,
+          "last_frame": 181,
+          "longest_missing_frames": 2
+        },
+        {
+          "track_id": 1,
+          "observed_frames": 58,
+          "coverage": 0.31868131868131866,
+          "first_frame": 0,
+          "last_frame": 59,
+          "longest_missing_frames": 122
+        },
+        {
+          "track_id": 3,
+          "observed_frames": 45,
+          "coverage": 0.24725274725274726,
+          "first_frame": 91,
+          "last_frame": 179,
+          "longest_missing_frames": 91
+        }
+      ]
+    },
+    "bb7067_static_retry": {
+      "total_frames": 182,
+      "selection": {
+        "A": 2,
+        "B": 1
+      },
+      "tracks": [
+        {
+          "track_id": 2,
+          "observed_frames": 176,
+          "coverage": 0.967032967032967,
+          "first_frame": 0,
+          "last_frame": 181,
+          "longest_missing_frames": 2
+        },
+        {
+          "track_id": 1,
+          "observed_frames": 58,
+          "coverage": 0.31868131868131866,
+          "first_frame": 0,
+          "last_frame": 59,
+          "longest_missing_frames": 122
+        },
+        {
+          "track_id": 3,
+          "observed_frames": 45,
+          "coverage": 0.24725274725274726,
+          "first_frame": 91,
+          "last_frame": 179,
+          "longest_missing_frames": 91
+        }
+      ]
+    },
+    "002": {
+      "total_frames": 600,
+      "selection": {
+        "A": 1,
+        "B": 2
+      },
+      "tracks": [
+        {
+          "track_id": 1,
+          "observed_frames": 600,
+          "coverage": 1.0,
+          "first_frame": 0,
+          "last_frame": 599,
+          "longest_missing_frames": 0
+        },
+        {
+          "track_id": 2,
+          "observed_frames": 600,
+          "coverage": 1.0,
+          "first_frame": 0,
+          "last_frame": 599,
+          "longest_missing_frames": 0
+        },
+        {
+          "track_id": 3,
+          "observed_frames": 14,
+          "coverage": 0.023333333333333334,
+          "first_frame": 522,
+          "last_frame": 544,
+          "longest_missing_frames": 522
+        }
+      ]
+    }
+  },
+  "bb7067_csv_rows": 182,
+  "bb7067_csv_matches_summary": true,
+  "bb7067_source_sha256": "192071b6fcd9daab9d53670c4014e9c853aca1862cf7a4faf20eeff5df16bb47",
+  "bb7067_source_matches_local_manifest": true,
+  "bb7067_tracking_sha256": {
+    "bb7067_baseline": "a040cd1b766e0ca64c8911c527333276e568f64235da2777bc7ff51742f7aff6",
+    "bb7067_static_retry": "a040cd1b766e0ca64c8911c527333276e568f64235da2777bc7ff51742f7aff6"
+  },
+  "duplicate_tracking_versions": true,
+  "media": [
+    {
+      "path": "evidence_inputs/bb7067_source.mp4",
+      "expected_frames": 97,
+      "decoded_frames": 97,
+      "returncode": 0,
+      "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 832x480, 336 kb/s, 16 fps, 16 tbr, 16384 tbn (default)"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/input_30fps.mp4",
+      "expected_frames": 182,
+      "decoded_frames": 182,
+      "returncode": 0,
+      "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 832x480, 731 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+    },
+    {
+      "path": "review_bb7067/bb7067_observed_IDs_full.mp4",
+      "expected_frames": 182,
+      "decoded_frames": 182,
+      "returncode": 0,
+      "stream": "Stream #0:0[0x1](und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 832x480 [SAR 1:1 DAR 26:15], 2080 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+    },
+    {
+      "path": "review_002/002_observed_IDs_full.mp4",
+      "expected_frames": 600,
+      "decoded_frames": 600,
+      "returncode": 0,
+      "stream": "Stream #0:0[0x1](und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 640x360 [SAR 1:1 DAR 16:9], 2411 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+    },
+    {
+      "path": "002_full_input_A_B_incam.mp4",
+      "expected_frames": 600,
+      "decoded_frames": 600,
+      "returncode": 0,
+      "stream": "Stream #0:0[0x1](und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 1280x720 [SAR 1:1 DAR 16:9], 8590 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+    }
+  ],
+  "inventory": [
+    {
+      "path": "002_full_input_A_B_incam.mp4",
+      "bytes": 21480083,
+      "sha256": "deabc39c965ada03a8ca1ea7bfdf00583a4e19e18f3cfdddcf1799f0dee56227"
+    },
+    {
+      "path": "evidence_inputs/002/manifest.json",
+      "bytes": 500,
+      "sha256": "431b9cea6d07739cf575311e5467a15f4088cc78c96836e1a939385a7c5ef7bd"
+    },
+    {
+      "path": "evidence_inputs/002/tracking_history.pt",
+      "bytes": 136708,
+      "sha256": "f1087d9c3681a0df2e9c8b838d56fb66e241ea0703cbb949299fef821bdbe75c"
+    },
+    {
+      "path": "evidence_inputs/002/tracking_summary.json",
+      "bytes": 16554,
+      "sha256": "9c77df01da474403a8f9e2f8cadc21d3e6a42ae226da9d2efe2d1bf31c738750"
+    },
+    {
+      "path": "evidence_inputs/bb7067_baseline/manifest.json",
+      "bytes": 548,
+      "sha256": "85720b55dfc890bf57930c25003864ae49df83cb9e9b4dc40f71ab7f8b2f89d2"
+    },
+    {
+      "path": "evidence_inputs/bb7067_baseline/tracking_history.pt",
+      "bytes": 32388,
+      "sha256": "a040cd1b766e0ca64c8911c527333276e568f64235da2777bc7ff51742f7aff6"
+    },
+    {
+      "path": "evidence_inputs/bb7067_baseline/tracking_summary.json",
+      "bytes": 4461,
+      "sha256": "90a9784fd0c39e27c985d2fddcb95035b76b73f84a0d940b9d8d75eb56cf851d"
+    },
+    {
+      "path": "evidence_inputs/bb7067_source.mp4",
+      "bytes": 257023,
+      "sha256": "192071b6fcd9daab9d53670c4014e9c853aca1862cf7a4faf20eeff5df16bb47"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/dual_global.mp4",
+      "bytes": 551193,
+      "sha256": "d9a0260fdb0f322bf79a817c296399867b5380dc6d73107828e475c571d95d3a"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/dual_incam.mp4",
+      "bytes": 737266,
+      "sha256": "01bbd51212c410db9d500765c9b584834f7e454c7a27ce54370124c2753e8444"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/input_30fps.mp4",
+      "bytes": 557492,
+      "sha256": "3b85ddd31b7b14d7dc7fd280f588cb84e2b28c379895b7e22a905d463bda7d05"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/manifest.json",
+      "bytes": 548,
+      "sha256": "b575e7987af965b6daad8853a1c4727daac330c0f103896749f5e7594e16041f"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/tracking_history.pt",
+      "bytes": 32388,
+      "sha256": "a040cd1b766e0ca64c8911c527333276e568f64235da2777bc7ff51742f7aff6"
+    },
+    {
+      "path": "evidence_inputs/bb7067_static_retry/tracking_summary.json",
+      "bytes": 4461,
+      "sha256": "90a9784fd0c39e27c985d2fddcb95035b76b73f84a0d940b9d8d75eb56cf851d"
+    },
+    {
+      "path": "evidence_inputs/tracking_history.pt",
+      "bytes": 136708,
+      "sha256": "f1087d9c3681a0df2e9c8b838d56fb66e241ea0703cbb949299fef821bdbe75c"
+    },
+    {
+      "path": "HHI-P01-AT004-S02-Final-Visual-Evidence-Validation.md",
+      "bytes": 12287,
+      "sha256": "ce1f962790f12b7318dbb5afc1b46987fa4d08d7af03baeedf66ac6a3a1a98f5"
+    },
+    {
+      "path": "P01-Visual-Evidence-Index.md",
+      "bytes": 3872,
+      "sha256": "9f24cb2ca50c517c5b7d45effb15755f6ed80f0e4960237f99994473379d1cde"
+    },
+    {
+      "path": "review_002/002_observed_IDs_full.mp4",
+      "bytes": 6032295,
+      "sha256": "0dcd12bdaf91bc7f22926bcf2813e761ad78f4319542faae5d8d29d26ef0812c"
+    },
+    {
+      "path": "review_002/002_page_01.jpg",
+      "bytes": 772800,
+      "sha256": "e0d6ea813d46caaabbaff2462fde0080ed2cce69acc7c80dc584801d70b17d59"
+    },
+    {
+      "path": "review_002/002_page_02.jpg",
+      "bytes": 749198,
+      "sha256": "0830c2e449a652175ebfd3c630ebb5e400fa9747db49b6c3783ae7afcb8fc663"
+    },
+    {
+      "path": "review_002/002_page_03.jpg",
+      "bytes": 764882,
+      "sha256": "4bda6d8132ab4c232f96b84f3f68704246ec9cc7e412a6aefd052a002fa5092e"
+    },
+    {
+      "path": "review_002/002_page_04.jpg",
+      "bytes": 827192,
+      "sha256": "00fec299eef156ca9b2ff9a01ec8bdc9801eef4645face495618a3f509d3a273"
+    },
+    {
+      "path": "review_bb7067/bb7067_atlas_01.jpg",
+      "bytes": 318409,
+      "sha256": "d6b793575d79d69eb03646a93b3b89aa36dcca537c56fbbfcc5f5c9cb01c905d"
+    },
+    {
+      "path": "review_bb7067/bb7067_atlas_02.jpg",
+      "bytes": 306771,
+      "sha256": "b4235533b6e6648db466c30eac534f12331c134ef4874dd03dee623b4c7b3e9a"
+    },
+    {
+      "path": "review_bb7067/bb7067_ID_INCAM_GLOBAL_01.jpg",
+      "bytes": 556688,
+      "sha256": "cd99bceb0c927518bbb647b5c0fb224dbc10c9508993cb2e436b5029f0abb31d"
+    },
+    {
+      "path": "review_bb7067/bb7067_ID_INCAM_GLOBAL_02.jpg",
+      "bytes": 496860,
+      "sha256": "6a3c1023b9578e411dbe965b849f7d0be9adec07ff7354084b2ee0cea78a4599"
+    },
+    {
+      "path": "review_bb7067/bb7067_observed_IDs_full.mp4",
+      "bytes": 1579233,
+      "sha256": "72ac7e3dd7fc180b48df712eebc6fde06d8cc1af439a072f096c3e42130d109b"
+    },
+    {
+      "path": "review_bb7067/observed_frame_status.csv",
+      "bytes": 5605,
+      "sha256": "92825a5051d8cfd014966ae6f8f612e2d1ca724eff4a4e765e1fe7b6b076857c"
+    },
+    {
+      "path": "review_embrace/embrace_atlas_01.jpg",
+      "bytes": 575266,
+      "sha256": "3f6d8cadcf75acfd6e9be8e9ca3079ca51c9f731c9a05fee05707305afe03a25"
+    },
+    {
+      "path": "review_embrace/embrace_atlas_02.jpg",
+      "bytes": 473861,
+      "sha256": "4197cb48bdb19d6429b85334db92d7bedf12c3c2435adebf4951b3483ea70ef4"
+    },
+    {
+      "path": "source_atlas_01.jpg",
+      "bytes": 461942,
+      "sha256": "7effe6660c89de3eeb57272a2fb3117b7566a6af27019347c34a32e24781e58a"
+    },
+    {
+      "path": "source_atlas_02.jpg",
+      "bytes": 465858,
+      "sha256": "a0c021ab4b77cdf2b51e9c7d037debc6306289b94bbde90c3eaddc94be73848a"
+    },
+    {
+      "path": "source_atlas_03.jpg",
+      "bytes": 413072,
+      "sha256": "bbb76cb92bc2b55072ceac66f1d5954480c4d5360216737a82e219aadfd26d52"
+    },
+    {
+      "path": "source_atlas_AV1_fallback.jpg",
+      "bytes": 250708,
+      "sha256": "7be69b13d3b7b56517982342937ca9802a99e882717a95d042609d4e4450fec6"
+    },
+    {
+      "path": "source_atlas_AV1_fallback_index.md",
+      "bytes": 1770,
+      "sha256": "366d513387ef26a71f909355a2414934f0648876a08f960ca3b5fa83f2b9024e"
+    },
+    {
+      "path": "source_atlas_index.md",
+      "bytes": 8660,
+      "sha256": "3c579554f3bcb0214c5c1cbf0f3680b0c66130e79354614daf870b9756a68cf7"
+    }
+  ],
+  "limits": [
+    "No pickle loading or PT opcode parser rerun",
+    "No detector/tracker/GVHMR inference",
+    "002/008/embrace current source hashes reported by executor; those source files not independently present/rehashed in this delivery",
+    "Center-order statistic not recomputed from PT",
+    "Full media decoding is not full human visual review"
+  ]
+}

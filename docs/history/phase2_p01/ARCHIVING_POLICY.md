@@ -4,7 +4,7 @@
 
 ## 本地与远端位置
 
-- 当前本地归档根：`E:\SAI_work\HHI-Phase2-Handoff-002`。
+- 当前本地归档根：`E:\SAI_work\学弟对接\HHI-Phase2-Handoff-002`。
 - 仓库文档根：`docs/history/phase2_p01/`。
 - 默认远端：`Chenghao0128/gvhmr_experiments` 的 `main`；提交前重新检查分支，不覆盖他人更新。
 - 本地目录是文档整理目录，不自动等同于其他已有 Git 检出目录已经同步。

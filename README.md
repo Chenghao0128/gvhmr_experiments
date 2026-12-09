@@ -8,6 +8,10 @@
 
 ## 2026-12-09 · 第二阶段 P01 当前接续点
 
+**最新验收：AT004-S02已通过限定范围验收，AT004视觉证据阶段收尾；002接受为P01相对稳定对照，尚未确认真实Track ID真人间错误关联，根因待查；AT005未启动。** [S02结果与验收](docs/history/phase2_p01/tasks/AT004-S02/REVIEW.md) · [最新接续节点003](docs/history/phase2_p01/HHI-Phase2-Handoff-003.md)。
+
+以下保留此前节点002的历史归档说明，具体研究状态以上述最新验收及任务总表为准：
+
 [HHI-Phase2-Handoff-002 节点交接](docs/history/phase2_p01/README.md)记录问题驱动研究、AT001–AT004-S01 历史及证据边界。AT001–AT003 已验收，AT004 已完成，AT004-S01 有条件通过；[AT004-S02 完整七段任务卡](docs/history/phase2_p01/AT004-S02-TASK-CARD.md)已设计、尚未验收。下一项为 S02；AT005–AT009 未启动，依次为机制溯源、原因验证、论文与模块调研、最小替换和多样本验证。
 
 当前已确认轨迹碎片化、固定 A/B 绑定的观测覆盖缺陷等现象，尚无已确认的真实身份错误关联／交换案例；002 仍是局部核验的正常对照候选。详见[证据路径与矩阵](docs/history/phase2_p01/EVIDENCE_INDEX.md)、[原子任务卡规范](docs/history/phase2_p01/TASK_CARD_STANDARD.md)和[去重记录](docs/history/phase2_p01/DEDUPLICATION.json)。本次仅归档研究文档，不修改代码、不上传视频或权重、不执行 S02。
