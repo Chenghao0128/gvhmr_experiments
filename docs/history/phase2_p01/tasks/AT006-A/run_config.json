@@ -1,0 +1,25 @@
+{
+  "video": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_video_static_retry/jobs/bb7067c8d2b02c588b096a9adcb6ac22_c86abb8c/input_30fps.mp4",
+  "weights": "/home/dexcel/chenhao_hhi/projects/GVHMR/inputs/checkpoints/yolo/yolov8x.pt",
+  "weights_sha256": "c4d5a3f000d771762f03fc8b57ebd0aae324aeaefdd6e68492a9c4470f2d1e8b",
+  "git_commit": "ee960bb6e2ea2d381aa97f08e9b71ef320b624b1",
+  "ultralytics": "8.2.42",
+  "torchvision": "0.18.0+cu121",
+  "frames": [
+    45,
+    75
+  ],
+  "baseline": {
+    "device": "cuda",
+    "conf": 0.5,
+    "classes": 0,
+    "imgsz": 640,
+    "iou": 0.7,
+    "max_det": 300,
+    "agnostic_nms": false,
+    "verbose": false
+  },
+  "diagnostic_nms_iou": 0.95,
+  "source": "decoded YOLO predictions before confidence filter; no tracker used",
+  "all_frames_matched_AT005": true
+}
