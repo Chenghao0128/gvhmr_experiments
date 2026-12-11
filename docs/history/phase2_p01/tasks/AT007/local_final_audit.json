@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-11",
+  "tracking": [
+    {
+      "variant": "T2_conf01",
+      "case": "girlwalkchat",
+      "frames": 298,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "1": 298,
+        "2": 137,
+        "3": 7,
+        "4": 131
+      }
+    },
+    {
+      "variant": "T2b",
+      "case": "girlwalkchat",
+      "frames": 298,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 298,
+      "id_frames": {
+        "1": 298,
+        "2": 137,
+        "3": 7,
+        "4": 131
+      },
+      "same_track_ids_every_frame": true,
+      "max_box_delta_pixels": 0.00100000000009004,
+      "box_changed_frames": 197,
+      "raw_output_difference_explanation": "Output schema differs; replay quantization may change coordinates. Compare IDs and boxes separately."
+    },
+    {
+      "variant": "T3_default",
+      "case": "girlwalkchat",
+      "frames": 298,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "2": 262,
+        "1": 171,
+        "4": 5,
+        "5": 120
+      }
+    },
+    {
+      "variant": "T3_age60",
+      "case": "girlwalkchat",
+      "frames": 298,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "2": 262,
+        "1": 171,
+        "4": 5,
+        "5": 120
+      }
+    },
+    {
+      "variant": "T2_conf01",
+      "case": "008",
+      "frames": 601,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "1": 58,
+        "2": 600,
+        "3": 417,
+        "4": 122
+      }
+    },
+    {
+      "variant": "T2b",
+      "case": "008",
+      "frames": 601,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 601,
+      "id_frames": {
+        "1": 58,
+        "2": 600,
+        "3": 417,
+        "4": 122
+      },
+      "same_track_ids_every_frame": true,
+      "max_box_delta_pixels": 0.00100000000009004,
+      "box_changed_frames": 419,
+      "raw_output_difference_explanation": "Output schema differs; replay quantization may change coordinates. Compare IDs and boxes separately."
+    },
+    {
+      "variant": "T3_default",
+      "case": "008",
+      "frames": 601,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "2": 596,
+        "1": 58,
+        "4": 538,
+        "6": 1
+      }
+    },
+    {
+      "variant": "T3_age60",
+      "case": "008",
+      "frames": 601,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "2": 596,
+        "1": 58,
+        "4": 538,
+        "6": 1
+      }
+    },
+    {
+      "variant": "T2_conf01",
+      "case": "002",
+      "frames": 600,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "1": 600,
+        "2": 600,
+        "3": 78
+      }
+    },
+    {
+      "variant": "T2b",
+      "case": "002",
+      "frames": 600,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 600,
+      "id_frames": {
+        "1": 600,
+        "2": 600,
+        "3": 78
+      },
+      "same_track_ids_every_frame": true,
+      "max_box_delta_pixels": 0.0010000000002037268,
+      "box_changed_frames": 443,
+      "raw_output_difference_explanation": "Output schema differs; replay quantization may change coordinates. Compare IDs and boxes separately."
+    },
+    {
+      "variant": "T3_default",
+      "case": "002",
+      "frames": 600,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "3": 600,
+        "2": 600,
+        "1": 600
+      }
+    },
+    {
+      "variant": "T3_age60",
+      "case": "002",
+      "frames": 600,
+      "different_detection_content_frames": 0,
+      "different_stored_hash_frames": 0,
+      "different_tracker_output_frames_vs_corresponding_default": 0,
+      "id_frames": {
+        "3": 600,
+        "2": 600,
+        "1": 600
+      }
+    }
+  ],
+  "v02": {
+    "A_prediction": {
+      "sha256": "b070eedb2ac21d8d2af3ec93ee2bea858db74ae70dba97a9980ec31cc4319882",
+      "identical": true
+    },
+    "B_camera": {
+      "sha256": "40d5ad789b584062360c73b202710d917ec647a7ab30613bb124fa011665dd59",
+      "identical": true
+    },
+    "changed_history_frames": [
+      476,
+      477,
+      478
+    ],
+    "observations": {
+      "A": 600,
+      "B": 594
+    },
+    "v01_recomputed_rotation": {
+      "p95": 12.14606915014081,
+      "max": 59.31584772627205,
+      "max_destination_frame": 60
+    },
+    "v01_decoded_video_frames": 601,
+    "v02_recomputed_rotation": {
+      "p95": 11.898273446206467,
+      "max": 59.31582268353356,
+      "max_destination_frame": 60
+    },
+    "v02_decoded_video_frames": 601
+  },
+  "filter_precheck_locally_recomputed": {
+    "girlwalkchat": {
+      "A": [],
+      "B": []
+    },
+    "008": {
+      "A": [],
+      "B": [
+        {
+          "frame": 476,
+          "height": 173.26600646972656,
+          "H_med": 393.0014953613281,
+          "ratio": 0.440878746047581
+        },
+        {
+          "frame": 477,
+          "height": 133.4659881591797,
+          "H_med": 394.0094909667969,
+          "ratio": 0.33873800306609075
+        },
+        {
+          "frame": 478,
+          "height": 113.65098571777344,
+          "H_med": 396.82447814941406,
+          "ratio": 0.28640114704562425
+        }
+      ]
+    },
+    "002": {
+      "A": [],
+      "B": []
+    }
+  }
+}
+
