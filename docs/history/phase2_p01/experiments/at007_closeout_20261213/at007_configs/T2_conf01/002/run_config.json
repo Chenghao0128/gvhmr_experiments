@@ -1,0 +1,29 @@
+{
+  "project_commit": "ee960bb6e2ea2d381aa97f08e9b71ef320b624b1",
+  "ultralytics_version": "8.2.42",
+  "video": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_hhi_new55_pilot/clips20-40/jobs/002_27588992/input_30fps.mp4",
+  "weight": "/home/dexcel/chenhao_hhi/projects/GVHMR/inputs/checkpoints/yolo/yolov8x.pt",
+  "requested": {
+    "conf": 0.1,
+    "iou": 0.7,
+    "imgsz": 640,
+    "classes": 0,
+    "max_det": 300,
+    "agnostic_nms": false,
+    "tracker": "bytetrack.yaml",
+    "device": 0,
+    "stream": true,
+    "verbose": false
+  },
+  "tracker_values": {
+    "tracker_type": "bytetrack",
+    "track_high_thresh": 0.5,
+    "track_low_thresh": 0.1,
+    "new_track_thresh": 0.6,
+    "track_buffer": 30,
+    "match_thresh": 0.8
+  },
+  "frames": 600,
+  "detection_cache_source": "YOLOv8x on source video",
+  "different_detection_count_frames": 0
+}

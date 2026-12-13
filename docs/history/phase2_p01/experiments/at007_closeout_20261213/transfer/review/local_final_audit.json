@@ -1,0 +1,49 @@
+{
+  "delivery_files_verified": 111,
+  "full_decode_video_count": 18,
+  "frames_per_video": 600,
+  "cases": {
+    "024_7f49118a": {
+      "camera": "moving",
+      "same_input_and_camera_passed": true,
+      "plan_and_masks_verified": true,
+      "plan_serialization_note": "024 plan was reserialized when assembled in static retry root; JSON content identical. Exact original execution bytes independently matched and preserved in review.",
+      "control": {
+        "A": 589,
+        "B": 287
+      },
+      "verified_link": {
+        "A": 564,
+        "B": 566
+      }
+    },
+    "019_fcc23570": {
+      "camera": "static",
+      "same_input_and_camera_passed": true,
+      "plan_and_masks_verified": true,
+      "plan_serialization_note": null,
+      "control": {
+        "A": 578,
+        "B": 409
+      },
+      "verified_link": {
+        "A": 516,
+        "B": 513
+      }
+    },
+    "039_1f791160": {
+      "camera": "static",
+      "same_input_and_camera_passed": true,
+      "plan_and_masks_verified": true,
+      "plan_serialization_note": null,
+      "control": {
+        "A": 600,
+        "B": 563
+      },
+      "verified_link": {
+        "A": 600,
+        "B": 563
+      }
+    }
+  }
+}

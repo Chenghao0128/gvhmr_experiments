@@ -1,5 +1,21 @@
 # P01 任务卡、结果与验收总表
 
+## 2026-12-13 本轮补充交接
+
+[主交接入口](experiments/at007_closeout_20261213/HANDOFF.md)及[周报结论](experiments/at007_closeout_20261213/RESULTS_AND_WEEKLY_REPORT.md)补充下列最新状态；下方原任务表保留历史日期与来源，不覆盖此前验收原文。
+
+| 事项 | 最新记录 | 状态与边界 |
+|---|---|---|
+| AT007后续收尾 | [完整阶段历史](experiments/at007_closeout_20261213/AT007_STAGE_HISTORY.md) | 跟踪层限定收尾，T2_conf01作为后续输入；buffer60/T3不采纳；不是P01整体结案 |
+| 人工承接迁移 | [实际重建与本地抽查](experiments/at007_closeout_20261213/transfer/review/P01_transfer_visual_review.md) | 三新样本已完成；019抽查有身份纠正收益，024收益有限，039不变回归；人工映射非自动盲测 |
+| AB_auto开发 | [开发历史与r02最新日志补记](experiments/at007_closeout_20261213/auto/DEVELOPMENT_HISTORY.md) | girlwalkchat仍未接回，未冻结，不能称自动泛化通过 |
+| WHAM联动复核 | [时间轴与身份复核](experiments/at007_closeout_20261213/wham/WHAM_P01_RECHECK.md) | 发现同ID换人及局部重复观察；不是前端替换成功或身份真值 |
+
+本轮归档代码、配置及轻量核验元数据，26项无模型测试通过。原始任务卡在本任务对话上下文可见，本次未将整理报告反标为任务卡原件。旧REVIEW保留原核查范围，新补记不冒充另一次上游科研验收。
+
+---
+
+
 更新日期：2026-12-09。按用户补充的原始存档和已读取聊天记录登记；归档不重跑实验，不自动推进研究状态。
 
 | 任务 | 任务卡 | 结果 | 验收记录与材料状态 |

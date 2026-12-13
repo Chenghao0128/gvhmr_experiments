@@ -1,0 +1,47 @@
+{
+  "case": "039_1f791160",
+  "validation_type": "human_audited_transfer_not_automatic_blind_test",
+  "source_cache_sha256": "00b71f89a3c6660a14e012100be9d1f6b8c7378237bea3ab83de34f8bbfd7b05",
+  "source_video_sha256": "49bd6c4fd43f351ccde85b9fe63a68d65029353113c456e2a97c17616108275f",
+  "camera": "moving",
+  "control_ids": {
+    "A": 1,
+    "B": 8
+  },
+  "person_descriptions": {
+    "A": "亮黄绿色上衣、黑色长裤的前景舞者",
+    "B": "黄色上衣、白色长裤的前景舞者"
+  },
+  "identity_audit_passed": true,
+  "reviewed_windows": [
+    {
+      "evidence": "identity_review/039_1f791160_*.jpg and tracks/039_1f791160/review_*.jpg",
+      "method": "抽查接触表及边界密集抽帧；非全片逐帧人工标注",
+      "finding": "f0/9/60/75/83/120/149/165/180/240/300/360/420/480/540/543/550/599 主角 ID1 与 ID8 保持裤装对应。背景观众 ID 不纳入；本组输入与 control 完全一致，用作无新增干预回归。"
+    }
+  ],
+  "remaining_risks": [
+    "未逐帧人工标注全部 600 帧，抽查之间可能有短时误关联或混合裁剪。",
+    "GVHMR 原生缺失补齐/线性插值保持不变，缺失区间的完整渲染不能当作真实观测或身份恢复证据。",
+    "本次人工审定映射只验证前置绑定干预的跨样本效果，不能证明自动承接器泛化通过。",
+    "GLOBAL 是现有渲染器的诊断视图，不等价于已解决双人共享世界坐标。"
+  ],
+  "verified_spans": [
+    {
+      "person": "A",
+      "source_track_id": 1,
+      "start_frame": 0,
+      "end_frame": 599,
+      "identity_evidence": "f0/9/60/75/83/120/149/165/180/240/300/360/420/480/540/543/550/599 主角 ID1 与 ID8 保持裤装对应。背景观众 ID 不纳入；本组输入与 control 完全一致，用作无新增干预回归。"
+    },
+    {
+      "person": "B",
+      "source_track_id": 8,
+      "start_frame": 0,
+      "end_frame": 599,
+      "identity_evidence": "f0/9/60/75/83/120/149/165/180/240/300/360/420/480/540/543/550/599 主角 ID1 与 ID8 保持裤装对应。背景观众 ID 不纳入；本组输入与 control 完全一致，用作无新增干预回归。"
+    }
+  ],
+  "pipeline_sha256": "34ac9931443883832ca68c1b76810a412a67fa4f21575396f1241444e53e1875",
+  "audit_scope": "Sampled visual identity review of new uniform ByteTrack cache; not dense ground truth and not an automatic blind test"
+}

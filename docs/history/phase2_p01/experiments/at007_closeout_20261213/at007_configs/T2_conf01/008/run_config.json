@@ -1,0 +1,55 @@
+{
+  "variant": "T2",
+  "case": "008",
+  "project_commit": "ee960bb6e2ea2d381aa97f08e9b71ef320b624b1",
+  "ultralytics_version": "8.2.42",
+  "video": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_hhi_new55_pilot/clips20-40/jobs/008_e7882c87/input_30fps.mp4",
+  "weight": "/home/dexcel/chenhao_hhi/projects/GVHMR/inputs/checkpoints/yolo/yolov8x.pt",
+  "manifest_signature": {
+    "version": "hhi_batch_baseline_v1",
+    "source_sha256": "360aee59adf191f830e21cbe3db60dac3468f61be464d01d025d1d43d42b3e0e",
+    "camera": "moving",
+    "max_side": 1280
+  },
+  "actual": {
+    "tracker": "bytetrack.yaml",
+    "tracker_class": "BYTETracker",
+    "conf": 0.1,
+    "iou": 0.7,
+    "classes": 0,
+    "imgsz": 640,
+    "max_det": 300,
+    "agnostic_nms": false,
+    "tracker_values": {
+      "tracker_type": "bytetrack",
+      "track_high_thresh": 0.5,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.6,
+      "track_buffer": 30,
+      "match_thresh": 0.8
+    }
+  },
+  "requested": {
+    "device": "cuda",
+    "conf": 0.1,
+    "iou": 0.7,
+    "classes": 0,
+    "imgsz": 640,
+    "max_det": 300,
+    "agnostic_nms": false,
+    "tracker": "bytetrack.yaml",
+    "verbose": false,
+    "stream": true
+  },
+  "frames": 601,
+  "elapsed_seconds": 8.291,
+  "AT005_decoded_pixel_hash_matches": {
+    "260": true,
+    "261": true,
+    "264": true,
+    "265": true,
+    "478": true,
+    "479": true
+  },
+  "baseline_reused": "/home/dexcel/chenhao_hhi/diagnostics/HHI-P01-AT005-WB1jNI/008/baseline_frames.jsonl"
+}

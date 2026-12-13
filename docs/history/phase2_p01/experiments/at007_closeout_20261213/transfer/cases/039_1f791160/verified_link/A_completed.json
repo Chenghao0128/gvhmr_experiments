@@ -1,0 +1,6 @@
+{
+  "returncode": 0,
+  "pipeline_sha256": "34ac9931443883832ca68c1b76810a412a67fa4f21575396f1241444e53e1875",
+  "prediction_sha256": "f1801814c352a4b04f98fc8e323c3eabf09e02fec8d614c61f18f8ba32267cd1",
+  "reused_from": "/home/dexcel/chenhao_hhi/work/P01_transfer_v01_static_retry/reconstruction/039_1f791160/control/person_A"
+}

@@ -1,0 +1,55 @@
+{
+  "case": "024_7f49118a",
+  "validation_type": "human_audited_transfer_not_automatic_blind_test",
+  "source_cache_sha256": "3f39a8e256beba25f70655bf0c1df62a0487c1366f27b4cb9cc711643f209337",
+  "source_video_sha256": "d2456d7f1f3cb0efa91d228f22c4642be5b67c2eb95262c04d9056dacf26ef09",
+  "camera": "moving",
+  "control_ids": {
+    "A": 1,
+    "B": 5
+  },
+  "person_descriptions": {
+    "A": "黑色长袖上衣、棕色长裙的女性",
+    "B": "紫色短袖上衣、黑色长裤的女性"
+  },
+  "identity_audit_passed": true,
+  "reviewed_windows": [
+    {
+      "evidence": "identity_review/024_7f49118a_*.jpg and tracks/024_7f49118a/review_*.jpg",
+      "method": "抽查接触表及边界密集抽帧；非全片逐帧人工标注",
+      "finding": "新 ByteTrack 缓存中，f40/120/240 的裤装 ID2 与 f305/360/400/425/440/480/599 的裤装 ID5 是同一真人；裙装 ID1 在遮挡前后保持对应。ID4 是抱球儿童、ID7 是近景路人，均排除。f0-24 混合框/身份边界不清，双方保守留空；不是沿用旧 BoT-SORT 的同 ID 换人假设。"
+    }
+  ],
+  "remaining_risks": [
+    "未逐帧人工标注全部 600 帧，抽查之间可能有短时误关联或混合裁剪。",
+    "GVHMR 原生缺失补齐/线性插值保持不变，缺失区间的完整渲染不能当作真实观测或身份恢复证据。",
+    "本次人工审定映射只验证前置绑定干预的跨样本效果，不能证明自动承接器泛化通过。",
+    "GLOBAL 是现有渲染器的诊断视图，不等价于已解决双人共享世界坐标。",
+    "新增拒绝 f0-24 与拼接 ID2/ID5 同时构成本组前置绑定策略；不能单独归因于 ReID 或检测器。"
+  ],
+  "verified_spans": [
+    {
+      "person": "A",
+      "source_track_id": 1,
+      "start_frame": 25,
+      "end_frame": 599,
+      "identity_evidence": "新 ByteTrack 缓存中，f40/120/240 的裤装 ID2 与 f305/360/400/425/440/480/599 的裤装 ID5 是同一真人；裙装 ID1 在遮挡前后保持对应。ID4 是抱球儿童、ID7 是近景路人，均排除。f0-24 混合框/身份边界不清，双方保守留空；不是沿用旧 BoT-SORT 的同 ID 换人假设。"
+    },
+    {
+      "person": "B",
+      "source_track_id": 2,
+      "start_frame": 25,
+      "end_frame": 303,
+      "identity_evidence": "新 ByteTrack 缓存中，f40/120/240 的裤装 ID2 与 f305/360/400/425/440/480/599 的裤装 ID5 是同一真人；裙装 ID1 在遮挡前后保持对应。ID4 是抱球儿童、ID7 是近景路人，均排除。f0-24 混合框/身份边界不清，双方保守留空；不是沿用旧 BoT-SORT 的同 ID 换人假设。"
+    },
+    {
+      "person": "B",
+      "source_track_id": 5,
+      "start_frame": 305,
+      "end_frame": 599,
+      "identity_evidence": "新 ByteTrack 缓存中，f40/120/240 的裤装 ID2 与 f305/360/400/425/440/480/599 的裤装 ID5 是同一真人；裙装 ID1 在遮挡前后保持对应。ID4 是抱球儿童、ID7 是近景路人，均排除。f0-24 混合框/身份边界不清，双方保守留空；不是沿用旧 BoT-SORT 的同 ID 换人假设。"
+    }
+  ],
+  "pipeline_sha256": "34ac9931443883832ca68c1b76810a412a67fa4f21575396f1241444e53e1875",
+  "audit_scope": "Sampled visual identity review of new uniform ByteTrack cache; not dense ground truth and not an automatic blind test"
+}

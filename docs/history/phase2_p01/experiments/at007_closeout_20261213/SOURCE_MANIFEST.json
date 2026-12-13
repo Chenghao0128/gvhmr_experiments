@@ -1,0 +1,467 @@
+{
+  "description": "Selected local project artifacts; originals retained, large assets referenced only",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "source_local": "E:\\SAI_work\\HHI-P01-AT007-HANDOFF-20261213.md",
+      "bytes": 12103,
+      "sha256": "60daa00d921fe4550593b3e54f7d61080b580ac4fa6ab8313dff6fefd2ea1f5c"
+    },
+    {
+      "path": "RESULTS_AND_WEEKLY_REPORT.md",
+      "source_local": "E:\\SAI_work\\HHI-P01-AT007-final-handoff-20261212.md",
+      "bytes": 5283,
+      "sha256": "fd268535b9efa99cf8c096e709be87a61ee909af0a2a5f497bc4ff9011f3cd8c"
+    },
+    {
+      "path": "AT007_STAGE_HISTORY.md",
+      "source_local": "E:\\SAI_work\\HHI-P01-AT007-stage-review.md",
+      "bytes": 13653,
+      "sha256": "f8a1de363523419ee08d03111dae8a9db1bc4f8bc8e7026dcd1c9f49adc2ac0c"
+    },
+    {
+      "path": "transfer/review/P01_transfer_visual_review.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\review\\P01_transfer_visual_review.md",
+      "bytes": 4387,
+      "sha256": "3245b17b8ce312de72df4a04f3763ff4bbe75ed1af2ab66fa23486ba0964ccf5"
+    },
+    {
+      "path": "transfer/review/local_final_audit.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\review\\local_final_audit.json",
+      "bytes": 1249,
+      "sha256": "abc0f7994aefd9bbd36d58989bf230bfcf956ecf2fbef731dc088f44670015ae"
+    },
+    {
+      "path": "transfer/review/decode_audit.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\review\\decode_audit.json",
+      "bytes": 1915,
+      "sha256": "bdeb7fb1cc9286df8ee9f5b132c9045917e116c11d8cce4114b00d97d04c1547"
+    },
+    {
+      "path": "transfer/review/024_7f49118a_execution_identity_plan.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\review\\024_7f49118a_execution_identity_plan.json",
+      "bytes": 3399,
+      "sha256": "67ccdd2944b2915808205796712cd698ff8c25cc7263315f892aa236d001a087"
+    },
+    {
+      "path": "code/review_delivery.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\review_delivery.py",
+      "bytes": 1959,
+      "sha256": "e8694e44ebe89dc014705ad129c1868b26a41d18ab49dae85ce5220091c30f60"
+    },
+    {
+      "path": "transfer/delivery_metadata/prepare_complete.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\prepare_complete.json",
+      "bytes": 28604,
+      "sha256": "e7f0d902a5ad42fabc35d1b70116b130c884a22d5ac78ec31d52a2407239277e"
+    },
+    {
+      "path": "transfer/delivery_metadata/delivery_manifest.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\delivery_manifest.json",
+      "bytes": 17165,
+      "sha256": "bcb920c11792a775ce35373963e682f93aed2de9c85808edd31e42380bde0670"
+    },
+    {
+      "path": "transfer/delivery_metadata/TRANSFER_RESULTS_PENDING_VISUAL_REVIEW.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\TRANSFER_RESULTS_PENDING_VISUAL_REVIEW.md",
+      "bytes": 1356,
+      "sha256": "b62e7baf0701354fb446607e0531c8860c305fcfafdb5f913bcd64bc62dbaae9"
+    },
+    {
+      "path": "transfer/retry_identity_plans/019_fcc23570.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\identity_plans\\019_fcc23570.json",
+      "bytes": 4862,
+      "sha256": "78716ee8d162df164f09503da9ef7c333cbacc2f5ec558dd5dfe2a19700c8031"
+    },
+    {
+      "path": "transfer/retry_identity_plans/024_7f49118a.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\identity_plans\\024_7f49118a.json",
+      "bytes": 3344,
+      "sha256": "67544a3fbd262a7b53e4994bfbd41a41f8218758a79c145bdc871fcba45405bf"
+    },
+    {
+      "path": "transfer/retry_identity_plans/039_1f791160.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\identity_plans\\039_1f791160.json",
+      "bytes": 2731,
+      "sha256": "ea291e39acdb42f006c82e77e4a39bce7ecb6beb977e4e327ba664536137c3c0"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/control/input_context.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\control\\input_context.json",
+      "bytes": 902,
+      "sha256": "fef311556bde4570365bc009fc1ec66ff84dfe0eaadfd6ce964aa92a92be5fb8"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/control/render_verified.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\control\\render_verified.json",
+      "bytes": 1541,
+      "sha256": "07a82008224a3c7d97519e57787db126fda31eefd89645afa3a90368387d940d"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/control/A_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\control\\A_completed.json",
+      "bytes": 202,
+      "sha256": "195e67af0addfea70486d72de2cd6a9e8ca1938a6747c7b310734086fb98aead"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/control/B_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\control\\B_completed.json",
+      "bytes": 202,
+      "sha256": "b16ee48c8a46192ea9747e1b6131d21fad9f0f029fb02a3c04f46c57fc2572a0"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/verified_link/input_context.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\verified_link\\input_context.json",
+      "bytes": 970,
+      "sha256": "41a72316d4e8791f105aeb82edcbb7c27fd00a2fb2bf6f3493011d89c7919698"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/verified_link/render_verified.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\verified_link\\render_verified.json",
+      "bytes": 1609,
+      "sha256": "559c9c1bee91c1d71b9788c600c187043011c259c23b94ebaf89fecd111c4bf2"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/verified_link/A_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\verified_link\\A_completed.json",
+      "bytes": 202,
+      "sha256": "32d0cc404310dae5b29b10be250ac0a2f8537fc2bd1e130d9a357b7a695a6b9e"
+    },
+    {
+      "path": "transfer/cases/024_7f49118a/verified_link/B_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\024_7f49118a\\verified_link\\B_completed.json",
+      "bytes": 202,
+      "sha256": "11186f4b3a52e872140aea286c90f0feb76fef7d898a5fa10a65961b3540616f"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/control/input_context.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\control\\input_context.json",
+      "bytes": 902,
+      "sha256": "e97f1412eabc95d0c45343906ae187339e41dd77ee28ce1ba743ee614cef793e"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/control/render_verified.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\control\\render_verified.json",
+      "bytes": 1478,
+      "sha256": "810683c1408e5882bf1acfd1b82c6e90ed83f76788e498dc38d8ddf0862fad29"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/control/A_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\control\\A_completed.json",
+      "bytes": 202,
+      "sha256": "763cf5c73ee829f34390951debf292bdb5d814f638f6e1ca3f9c2ba8cc9bf543"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/control/B_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\control\\B_completed.json",
+      "bytes": 202,
+      "sha256": "508b6fdc665384cc70c02c8452722774beb72b3fd1081bfb32fa619b4ec15c06"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/verified_link/input_context.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\verified_link\\input_context.json",
+      "bytes": 970,
+      "sha256": "a614ba72f283b703b2f06d65e30160b449062a18bbeed12f951b1e63ee4322da"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/verified_link/render_verified.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\verified_link\\render_verified.json",
+      "bytes": 1546,
+      "sha256": "6e1b9e2f6ec825d828aaef70b2360560c2be5b152b2a91022f3d2781c6176376"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/verified_link/A_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\verified_link\\A_completed.json",
+      "bytes": 202,
+      "sha256": "36373015e3de79faf06a8db1584170d3ee05eb7aad985236b74922e4c27dacb6"
+    },
+    {
+      "path": "transfer/cases/019_fcc23570/verified_link/B_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\019_fcc23570\\verified_link\\B_completed.json",
+      "bytes": 202,
+      "sha256": "d0163eca863161a55abb8cabcc4dcd2caa0b9d68271460ef2b9a92b665ea1cd2"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/control/input_context.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\control\\input_context.json",
+      "bytes": 902,
+      "sha256": "d752f4f9fe5af6dd207e57604c1015a338107e7796cb272357fe38410f141413"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/control/render_verified.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\control\\render_verified.json",
+      "bytes": 1478,
+      "sha256": "b22eb99efb4bb5b2ff2b5ebc19c6e410a24ee937765c1629e08721ebeaf0d4d7"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/control/A_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\control\\A_completed.json",
+      "bytes": 202,
+      "sha256": "ac23c8a51dd391120e318703bd264a59c93537684ec30cd0c1101311aed78be3"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/control/B_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\control\\B_completed.json",
+      "bytes": 202,
+      "sha256": "15f3ac01e9ace52412d4990dd545915a436c6cbdcf1efd7d811f9e56024ada15"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/verified_link/input_context.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\verified_link\\input_context.json",
+      "bytes": 970,
+      "sha256": "400ababf3a259d1c100bd3772dba529ba7c517b9906317559ea5199a7c1e6fae"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/verified_link/render_verified.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\verified_link\\render_verified.json",
+      "bytes": 1546,
+      "sha256": "0da949c9839b7eed10c11ed619b544da2d8f420cfa725fc1df535ec0c14a6469"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/verified_link/A_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\verified_link\\A_completed.json",
+      "bytes": 327,
+      "sha256": "36bf0e5bef65662d692e4588118eff34ee597b89be69a6a9f2a0e9f0bc94cf3a"
+    },
+    {
+      "path": "transfer/cases/039_1f791160/verified_link/B_completed.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01_static_retry\\delivery\\039_1f791160\\verified_link\\B_completed.json",
+      "bytes": 327,
+      "sha256": "05014b1fef74935ec95ab467a867ba8fd1a9d2c3b3b6e8bc4fb32726fb10f8c1"
+    },
+    {
+      "path": "code/auto/cloud_prepare_phase2a.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\cloud_prepare_phase2a.py",
+      "bytes": 6247,
+      "sha256": "5d34a3c4e693d430afc5f78a3efc88e13a90ef3e2e00ec618a3a7e5efea5e1ef"
+    },
+    {
+      "path": "code/auto/compare_wham_existing.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\compare_wham_existing.py",
+      "bytes": 10336,
+      "sha256": "a885ac2a7bcccdfb26037369c598a5821d6beae40de3030a4c15f94bbd7c0685"
+    },
+    {
+      "path": "code/auto/diagnose_development.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\diagnose_development.py",
+      "bytes": 4911,
+      "sha256": "9c7e9067a7d301eb38796cf83ba36767a373ac524c3795c3f034a282e497c62b"
+    },
+    {
+      "path": "code/auto/phase2a_v01.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\phase2a_v01.py",
+      "bytes": 45770,
+      "sha256": "79f463345a0b327a0cfa83b4d2b41c379c530077cfc737bfc03cd02479929230"
+    },
+    {
+      "path": "code/auto/phase2a_v01_r02.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\phase2a_v01_r02.py",
+      "bytes": 47523,
+      "sha256": "a9a93c4f94f8cbb541bad878f656e5b0062295431c3fac10f262df7930d7acbb"
+    },
+    {
+      "path": "code/auto/phase2a_v01_r02_notes.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\phase2a_v01_r02_notes.md",
+      "bytes": 875,
+      "sha256": "ff35124a7af118ac504567b24e22a5439e472ae74934a91755e516c062fe301f"
+    },
+    {
+      "path": "code/auto/phase2a_v01_r03.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\scripts\\phase2a_v01_r03.py",
+      "bytes": 49033,
+      "sha256": "dcd8cfaabae3848c19dc16566a4daf8eb45520f1e15832c4e2e44693c20215f4"
+    },
+    {
+      "path": "auto/DEVELOPMENT_HISTORY.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\AB_auto_v01_report.md",
+      "bytes": 4514,
+      "sha256": "4f9387b5e1f1594ca626fa4215b413cbe26c9e80891b7c275bd68d4e9aa0c1b9"
+    },
+    {
+      "path": "wham/WHAM_P01_RECHECK.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\AB_auto_v01\\wham_compare\\WHAM_P01_RECHECK.md",
+      "bytes": 6846,
+      "sha256": "f6cf989d229f5eec021cc39d81731cf17f26634d709beccd9cf210c2ba492da6"
+    },
+    {
+      "path": "code/transfer/p01_transfer_prepare.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\p01_transfer_prepare.py",
+      "bytes": 16216,
+      "sha256": "7cc3f477e80e3167761a2f06634bc86f847c8e0c721530b2c39d061f5f669080"
+    },
+    {
+      "path": "code/transfer/p01_transfer_render.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\p01_transfer_render.py",
+      "bytes": 18617,
+      "sha256": "a53e4e81b7bc0f77f063b94165f427afcd8d76300d5ed14f1fa980b8d5be50b7"
+    },
+    {
+      "path": "code/transfer/make_identity_review.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\make_identity_review.py",
+      "bytes": 2012,
+      "sha256": "e325c629476b3dcc52e3215f0a0a1997e2d12f157ee42ca5b16ff3e296568199"
+    },
+    {
+      "path": "code/transfer/run_all.sh",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\cloud_run\\run_all.sh",
+      "bytes": 1320,
+      "sha256": "9067ef7dfa1a7d75d2da06b822dbab4c8cfb8311c8c3159e748daef04890c788"
+    },
+    {
+      "path": "code/transfer/collect_delivery.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\cloud_run\\collect_delivery.py",
+      "bytes": 4394,
+      "sha256": "e2568630a6b4c820142da88e4fd38fa6fd87bd11ef8f4884e41726ee71d03a61"
+    },
+    {
+      "path": "code/transfer/collect_transfer_retry.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\cloud_run\\collect_transfer_retry.py",
+      "bytes": 4662,
+      "sha256": "1d5f4201c0e958adabb4faedd4a73d16c63fd3eacb136d5539eba16099e6f16a"
+    },
+    {
+      "path": "code/transfer/resume_transfer_static_retry.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\cloud_run\\resume_transfer_static_retry.py",
+      "bytes": 3801,
+      "sha256": "da1f873d06209c2871dcb2e41c82991b6fb4d93a100af3178917cad9a8515810"
+    },
+    {
+      "path": "transfer/CODE_CHANGES.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\CODE_CHANGES.md",
+      "bytes": 2965,
+      "sha256": "b7dd2455accb67f4a9e777613626ee3bc0bc44293c5621ff637742457abfe68d"
+    },
+    {
+      "path": "transfer/EXPERIMENT_PLAN.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\EXPERIMENT_PLAN.md",
+      "bytes": 4670,
+      "sha256": "67a92e21802dba355591f9f2bc5dce69b5e89a845a687ffafb2289641f4e6374"
+    },
+    {
+      "path": "transfer/CLOUD_RENDER_HANDOFF.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\CLOUD_RENDER_HANDOFF.md",
+      "bytes": 3269,
+      "sha256": "98fae1e0e21ac8d9670a697e363a945fd38e963c24cda1e853ae49417e9034e5"
+    },
+    {
+      "path": "code/at007/run_AB_link.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\reference_code\\run_AB_link.py",
+      "bytes": 7015,
+      "sha256": "d9ec16b2f3b57054a5d63291328cbde823a5f8c92cb78ecbe445c6d5a7fe5b34"
+    },
+    {
+      "path": "code/at007/run_008_filter_v02.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\reference_code\\run_008_filter_v02.py",
+      "bytes": 8946,
+      "sha256": "c257af1cfc99771546f5d3d0083bf63999f2ff28d1879ba95abe86333a599342"
+    },
+    {
+      "path": "code/at007/run_variant_AT007.py",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\run_variant_AT007.py",
+      "bytes": 10977,
+      "sha256": "8d6729a05d9d003d382d0547dc5e3e650679c25cb9b592fa4141088592aab504"
+    },
+    {
+      "path": "at007_configs/T2_conf01/girlwalkchat/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T2_conf01\\girlwalkchat\\run_config.json",
+      "bytes": 1514,
+      "sha256": "6416b6b263252a0849865b752dc9b40d776daddd859580268a0be3c9140b39e0"
+    },
+    {
+      "path": "at007_configs/T2_conf01/008/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T2_conf01\\008\\run_config.json",
+      "bytes": 1509,
+      "sha256": "1dc127b9f9e83455b30909228832c0438c80596eb7de1185c797071944bf6274"
+    },
+    {
+      "path": "at007_configs/T2_conf01/002/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T2_conf01\\002\\run_config.json",
+      "bytes": 858,
+      "sha256": "94c35d571c4909848c3e864cdff9f3acaa704b22eeaba7fd9561a3903c379e88"
+    },
+    {
+      "path": "at007_configs/T2b/girlwalkchat/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T2b\\girlwalkchat\\run_config.json",
+      "bytes": 1081,
+      "sha256": "90e29e72d70dbf6db37500e980382136a0ccdd9d3098982627f5872c0af5b1ce"
+    },
+    {
+      "path": "at007_configs/T2b/008/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T2b\\008\\run_config.json",
+      "bytes": 1078,
+      "sha256": "5e4e44220763f9c77aea889aeac0c13ae76b5a9ebcc068754349760cadaf80c0"
+    },
+    {
+      "path": "at007_configs/T2b/002/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T2b\\002\\run_config.json",
+      "bytes": 6221,
+      "sha256": "5990b73e6d7e48cc1b3de8239932cfc5a7b4e2c3525fc3dda1162b3fd8c89d02"
+    },
+    {
+      "path": "at007_configs/T3_default/girlwalkchat/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T3_default\\girlwalkchat\\run_config.json",
+      "bytes": 2036,
+      "sha256": "1a0e84c4b7f3ef7dc7f4313ba590b9e92004b6e5f8de664bd58de3cc1e7f7030"
+    },
+    {
+      "path": "at007_configs/T3_default/008/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T3_default\\008\\run_config.json",
+      "bytes": 2033,
+      "sha256": "680508e1784104639e098aca37fb27e03412081550d45d688b99864911bf96c5"
+    },
+    {
+      "path": "at007_configs/T3_default/002/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T3_default\\002\\run_config.json",
+      "bytes": 7176,
+      "sha256": "7c7b79cb1f2dd9b73b6b21604ba844bcaea9730d6965e781ce29804ccf350c76"
+    },
+    {
+      "path": "at007_configs/T3_age60/girlwalkchat/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T3_age60\\girlwalkchat\\run_config.json",
+      "bytes": 2135,
+      "sha256": "48dacacc611cfb4f6e12bd27dc67f68f14a0815f32e8276de5995c5b53a234c5"
+    },
+    {
+      "path": "at007_configs/T3_age60/008/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T3_age60\\008\\run_config.json",
+      "bytes": 2132,
+      "sha256": "83c7a8fc5ff1c43f905b4261577d806725b1adab4e2a71a3cf09aea01b8c4763"
+    },
+    {
+      "path": "at007_configs/T3_age60/002/run_config.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\T3_age60\\002\\run_config.json",
+      "bytes": 7275,
+      "sha256": "197f46bedd4feaae1ae273a9dbeb86a0ce9e0e581ed89a155658a307bfe7a727"
+    },
+    {
+      "path": "at007_configs/local_final_audit.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\local_final_audit.json",
+      "bytes": 6610,
+      "sha256": "535e8ae11bde8ccdca38bce60978c54903f1b76910b5d25fc426e714f6500064"
+    },
+    {
+      "path": "AT007_EXTERNAL_EVIDENCE_INDEX.md",
+      "source_local": "E:\\SAI_work\\云电脑文件\\HHI-P01-AT007\\EVIDENCE_INDEX.md",
+      "bytes": 6221,
+      "sha256": "6eb713a09b931685b4e93d06ec49ec75d4b6624de6f50cb9edf8e3ee7c034ea0"
+    },
+    {
+      "path": "transfer/original_moving_identity_plans/019_fcc23570.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\identity_plans\\019_fcc23570.json",
+      "bytes": 4608,
+      "sha256": "ab67fcc6f1dc0bf9ebd44852ba1099d6b85e6748b00d50bb3e52e7411cbb27b0"
+    },
+    {
+      "path": "transfer/original_moving_identity_plans/024_7f49118a.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\identity_plans\\024_7f49118a.json",
+      "bytes": 3399,
+      "sha256": "67ccdd2944b2915808205796712cd698ff8c25cc7263315f892aa236d001a087"
+    },
+    {
+      "path": "transfer/original_moving_identity_plans/039_1f791160.json",
+      "source_local": "E:\\SAI_work\\云电脑文件\\P01_transfer_v01\\identity_plans\\039_1f791160.json",
+      "bytes": 2448,
+      "sha256": "8a5f47e6e9bcebff8ebaf0e0ead80b4472f256a7f5686dc5c41cb1d7b3c19f68"
+    }
+  ]
+}

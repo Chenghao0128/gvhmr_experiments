@@ -1,0 +1,44 @@
+{
+  "variant": "T2b",
+  "case": "girlwalkchat",
+  "project_commit": "ee960bb6e2ea2d381aa97f08e9b71ef320b624b1",
+  "ultralytics_version": "8.2.42",
+  "video": "/home/dexcel/chenhao_hhi/projects/GVHMR/outputs/batch_video_static_retry/jobs/nodlg-girlwalkchat-540x960-30fps_6084badf/input_30fps.mp4",
+  "detector_settings": {
+    "conf": 0.1,
+    "iou": 0.7,
+    "imgsz": 640,
+    "classes": 0,
+    "max_det": 300,
+    "agnostic_nms": false
+  },
+  "tracker_values": {
+    "tracker_type": "bytetrack",
+    "track_high_thresh": 0.5,
+    "track_low_thresh": 0.1,
+    "new_track_thresh": 0.6,
+    "track_buffer": 60,
+    "match_thresh": 0.8
+  },
+  "tracker_frame_rate": 30,
+  "reid_weight": null,
+  "detection_cache": "/home/dexcel/chenhao_hhi/diagnostics/HHI-P01-AT007/T2_conf01/girlwalkchat/tracking_frames.jsonl",
+  "different_detection_count_frames": 0,
+  "different_detection_content_frames": 0,
+  "baseline_parity_frames": 298,
+  "decoded_bgr_hash_checked_frames": [
+    0,
+    55,
+    56,
+    59,
+    60,
+    132,
+    133,
+    166,
+    167,
+    260,
+    261,
+    264,
+    265
+  ]
+}

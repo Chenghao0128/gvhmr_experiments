@@ -6,6 +6,14 @@
 
 ![Girlhug V08 metrics](assets/figures/girlhug_v08_metrics.svg)
 
+## 2026-12-13 · P01 / AT007 最新交接
+
+**AT007 跟踪层限定范围收尾；P01 人工核验承接已有局部修复及新样本迁移证据，自动承接仍未通过开发集，未冻结。** [本轮交接](docs/history/phase2_p01/experiments/at007_closeout_20261213/HANDOFF.md) · [结论与周报](docs/history/phase2_p01/experiments/at007_closeout_20261213/RESULTS_AND_WEEKLY_REPORT.md) · [019/024/039真实重建核验](docs/history/phase2_p01/experiments/at007_closeout_20261213/transfer/review/P01_transfer_visual_review.md)。
+
+同输入实验后沿用 T2_conf01 ByteTrack 缓存；buffer60 与本轮 Deep OC-SORT 未达采纳门槛。人工承接改善 girlwalkchat、008 部分后段；新 019 抽查纠正男女身份，024 三维收益有限，039 输入/预测不变。新迁移111项交付哈希通过、18视频各600帧，视觉仅35个INCAM时间点抽查；019/039 static为SimpleVO失败回退，不评价真实相机运动或GLOBAL正确性。视频、权重、PT及完整检测缓存不入库，参见交接的外部证据位置。
+
+以下日期更早的接续描述为历史记录，当前P01状态以上述入口为准；其他问题与部署状态不由本轮擅自更新。
+
 ## 2026-12-09 · 第二阶段 P01 当前接续点
 
 **最新验收：AT004-S02已通过限定范围验收，AT004视觉证据阶段收尾；002接受为P01相对稳定对照，尚未确认真实Track ID真人间错误关联，根因待查；AT005未启动。** [S02结果与验收](docs/history/phase2_p01/tasks/AT004-S02/REVIEW.md) · [最新接续节点003](docs/history/phase2_p01/HHI-Phase2-Handoff-003.md)。

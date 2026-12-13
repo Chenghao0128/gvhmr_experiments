@@ -1,0 +1,76 @@
+{
+  "case": "019_fcc23570",
+  "validation_type": "human_audited_transfer_not_automatic_blind_test",
+  "source_cache_sha256": "a0f3a1392fa2cc6aecd777844bad4e130005fc03543d9a53f573e1993ee4412e",
+  "source_video_sha256": "b67ad05b332f2693a7b90d61fd4144cf33678ac22793cd9accab093512be77be",
+  "camera": "moving",
+  "control_ids": {
+    "A": 1,
+    "B": 2
+  },
+  "person_descriptions": {
+    "A": "黑色短裙、棕色舞鞋的女性",
+    "B": "黑色短袖、黑色长裤的男性"
+  },
+  "identity_audit_passed": true,
+  "reviewed_windows": [
+    {
+      "evidence": "identity_review/019_fcc23570_*.jpg and tracks/019_fcc23570/review_*.jpg",
+      "method": "抽查接触表及边界密集抽帧；非全片逐帧人工标注",
+      "finding": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    }
+  ],
+  "remaining_risks": [
+    "未逐帧人工标注全部 600 帧，抽查之间可能有短时误关联或混合裁剪。",
+    "GVHMR 原生缺失补齐/线性插值保持不变，缺失区间的完整渲染不能当作真实观测或身份恢复证据。",
+    "本次人工审定映射只验证前置绑定干预的跨样本效果，不能证明自动承接器泛化通过。",
+    "GLOBAL 是现有渲染器的诊断视图，不等价于已解决双人共享世界坐标。",
+    "拒绝 f234-299 的 66 帧混合区；其 3D 由原生插值产生，可能仍有姿态/位移异常。"
+  ],
+  "verified_spans": [
+    {
+      "person": "A",
+      "source_track_id": 1,
+      "start_frame": 0,
+      "end_frame": 233,
+      "identity_evidence": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    },
+    {
+      "person": "A",
+      "source_track_id": 2,
+      "start_frame": 300,
+      "end_frame": 455,
+      "identity_evidence": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    },
+    {
+      "person": "A",
+      "source_track_id": 3,
+      "start_frame": 467,
+      "end_frame": 599,
+      "identity_evidence": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    },
+    {
+      "person": "B",
+      "source_track_id": 2,
+      "start_frame": 0,
+      "end_frame": 233,
+      "identity_evidence": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    },
+    {
+      "person": "B",
+      "source_track_id": 1,
+      "start_frame": 300,
+      "end_frame": 585,
+      "identity_evidence": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    },
+    {
+      "person": "B",
+      "source_track_id": 4,
+      "start_frame": 597,
+      "end_frame": 599,
+      "identity_evidence": "f0/30/60/120/220/229/230 女性 ID1、男性 ID2；混合后 f305/310/360/385/420/455 男性 ID1、女性 ID2；f468/478/480/504/520/559/563/575/599 女性 ID3；f599 男性 ID4。f234-299 是混合和身份转换区，双方保守留空，不宣称精确切换帧；原生缺失帧不填观测。"
+    }
+  ],
+  "pipeline_sha256": "34ac9931443883832ca68c1b76810a412a67fa4f21575396f1241444e53e1875",
+  "audit_scope": "Sampled visual identity review of new uniform ByteTrack cache; not dense ground truth and not an automatic blind test"
+}

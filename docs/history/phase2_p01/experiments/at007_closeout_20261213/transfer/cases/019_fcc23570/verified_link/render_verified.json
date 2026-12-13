@@ -1,0 +1,40 @@
+{
+  "context": {
+    "group": "verified_link",
+    "case": "019_fcc23570",
+    "source_cache_sha256": "a0f3a1392fa2cc6aecd777844bad4e130005fc03543d9a53f573e1993ee4412e",
+    "source_video_sha256": "b67ad05b332f2693a7b90d61fd4144cf33678ac22793cd9accab093512be77be",
+    "pipeline_sha256": "34ac9931443883832ca68c1b76810a412a67fa4f21575396f1241444e53e1875",
+    "project_commit": "ee960bb6e2ea2d381aa97f08e9b71ef320b624b1",
+    "identity_plan_sha256": "78716ee8d162df164f09503da9ef7c333cbacc2f5ec558dd5dfe2a19700c8031",
+    "camera": "static",
+    "seed": 0,
+    "person_observation_sha256": {
+      "A": "1a7c804b388ed65dcbf3b31d348d12c9ddf7647cee821cc6e25991318cffb637",
+      "B": "8a08e5f569cf44c0812c8958c46eda11b4fa81943d67b5c0f92f7783fb8c7a84"
+    },
+    "missing_policy": "Original GVHMR interpolation unchanged",
+    "validation_type": "Human-audited transfer; not automatic blind generalization",
+    "python": "/home/dexcel/chenhao_hhi/envs/gvhmr/bin/python",
+    "torch": "2.3.0+cu121",
+    "numpy": "1.23.5"
+  },
+  "observed_frames": {
+    "A": 516,
+    "B": 513
+  },
+  "videos": {
+    "dual_incam.mp4": {
+      "sha256": "6633e64278608d0257af857c6aacb0c427c163053baa23679cb130ca3239ac94",
+      "decoded_frames": 600,
+      "bytes": 5162526
+    },
+    "dual_global.mp4": {
+      "sha256": "365a721767ae117fd02918272b2670f5e9915c2a01ba3eba8256bf4667cd9c8f",
+      "decoded_frames": 600,
+      "bytes": 3911766
+    }
+  },
+  "camera_sha256": null,
+  "visual_verdict": "Not yet reviewed; render success is not identity-quality success"
+}

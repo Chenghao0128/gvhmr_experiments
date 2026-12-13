@@ -1,0 +1,82 @@
+{
+  "024_7f49118a": {
+    "control/control_incam_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "control/dual_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "control/dual_incam.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/dual_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/dual_incam.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/verified_link_incam_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    }
+  },
+  "019_fcc23570": {
+    "control/control_incam_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "control/dual_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "control/dual_incam.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/dual_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/dual_incam.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/verified_link_incam_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    }
+  },
+  "039_1f791160": {
+    "control/control_incam_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "control/dual_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "control/dual_incam.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/dual_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/dual_incam.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "verified_link/verified_link_incam_global.mp4": {
+      "decoded_frames": 600,
+      "fps": 30.0
+    },
+    "prediction_A_identical": true,
+    "prediction_B_identical": true
+  }
+}
