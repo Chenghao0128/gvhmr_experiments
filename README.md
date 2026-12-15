@@ -6,6 +6,10 @@
 
 ![Girlhug V08 metrics](assets/figures/girlhug_v08_metrics.svg)
 
+## 2026-12-16 · GEM-X 双人重建与 GVHMR 对照
+
+[阶段报告与匿名汇总](experiments/gem_x/20261216/README.md) 记录单人部署、五组双人回放，以及新队列首两条的运行验证。完整批次结论待复核。
+
 ## 2026-12-13 · P01 / AT007 最新交接
 
 **AT007 跟踪层限定范围收尾；P01 人工核验承接已有局部修复及新样本迁移证据，自动承接仍未通过开发集，未冻结。** [本轮交接](docs/history/phase2_p01/experiments/at007_closeout_20261213/HANDOFF.md) · [结论与周报](docs/history/phase2_p01/experiments/at007_closeout_20261213/RESULTS_AND_WEEKLY_REPORT.md) · [019/024/039真实重建核验](docs/history/phase2_p01/experiments/at007_closeout_20261213/transfer/review/P01_transfer_visual_review.md)。
